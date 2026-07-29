@@ -184,13 +184,6 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Explanatory badge */}
-            <div className="p-3.5 rounded-xl bg-amber-500/5 dark:bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-neutral-600 dark:text-neutral-300 flex items-start space-x-2.5">
-              <Info className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-              <span>
-                <strong>Direct Delivery:</strong> Form messages are sent straight to <code className="text-amber-500 font-semibold">{PERSONAL_INFO.email}</code>.
-              </span>
-            </div>
           </motion.div>
 
 
@@ -223,12 +216,12 @@ export default function Contact() {
                 </div>
               ) : (
                 <>
-                  <div className="mb-6 space-y-1 border-b border-neutral-100 dark:border-neutral-800/80 pb-4">
+                  <div className="mb-6 space-y-1.5 border-b border-neutral-100 dark:border-neutral-800/80 pb-4">
                     <h3 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-                      Get in Touch
+                      Drop a message.
                     </h3>
-                    <p className="text-xs text-amber-600 dark:text-amber-400 font-mono">
-                      Wants to discuss a project? send me a message.
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400 font-mono leading-relaxed">
+                      Have a project in mind? Looking to partner or work together? Reach out now and I'll get back to you in the next 24 hours.
                     </p>
                   </div>
 
