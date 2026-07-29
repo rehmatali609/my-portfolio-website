@@ -6,6 +6,7 @@ import Projects from '@/components/Projects';
 import Research from '@/components/Research';
 import Skills from '@/components/Skills';
 import Awards from '@/components/Awards';
+import Certificates from '@/components/Certificates';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -20,8 +21,10 @@ export default function Home() {
       <Research />
       <Skills />
       <Awards />
+      <Certificates />
       <Contact />
       <Footer />
     </main>
   );
 }
+

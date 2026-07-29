@@ -12,8 +12,10 @@ const NAV_LINKS = [
   { name: 'Research', href: '#research' },
   { name: 'Skills', href: '#skills' },
   { name: 'Awards', href: '#awards' },
+  { name: 'Certificates', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
+
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);

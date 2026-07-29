@@ -1,4 +1,4 @@
-import { ExperienceItem, Project, SkillCategory, Award, ResearchProject } from './types';
+import { ExperienceItem, Project, SkillCategory, Award, ResearchProject, Certification } from './types';
 
 export const PERSONAL_INFO = {
   name: 'Rehmat Ali',
@@ -30,6 +30,21 @@ export const RELEVANT_COURSES = [
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: 'octane-motors-ai-intern',
+    role: 'AI Integration Intern',
+    organization: 'Octane Motors Enterprises (Pvt) Ltd',
+    period: 'Jul 2026 – Present',
+    supervisors: 'Mr. Gohar Aman (CEO & Founder)',
+    description: 'Engaged in R&D (AI & Automotive) department integrating cutting-edge artificial intelligence solutions into automotive systems.',
+    bullets: [
+      'Integrating cutting-edge AI models and machine learning pipelines into smart automotive systems and vehicle operations.',
+      'Developing AI-driven modules for predictive vehicle maintenance, intelligent diagnostics, and telemetry data analytics.',
+      'Architecting automation workflows and embedded AI applications under the R&D Automotive division.'
+    ],
+    tags: ['AI Integration', 'Automotive Systems', 'Predictive Maintenance', 'Data Analytics', 'Smart Vehicle Automation']
+  },
+
   {
     id: 'ares-researcher',
     role: 'Undergraduate Researcher',
@@ -225,3 +240,153 @@ export const AWARDS: Award[] = [
     highlight: false
   }
 ];
+
+export const CERTIFICATIONS: Certification[] = [
+  // AI & Machine Learning
+  {
+    id: 'intro-to-gen-ai',
+    title: 'Introduction to Generative AI',
+    issuer: 'Google Cloud / Coursera',
+    category: 'AI & Machine Learning',
+    skills: ['Generative AI', 'Large Language Models'],
+    highlight: true,
+  },
+  {
+    id: 'gen-ai-fundamentals',
+    title: 'Generative AI Fundamentals Specialization',
+    issuer: 'Google Cloud / Coursera',
+    category: 'AI & Machine Learning',
+    skills: ['LLMs', 'Prompt Engineering', 'Generative AI'],
+    highlight: true,
+  },
+  {
+    id: 'intro-llm',
+    title: 'Introduction to Large Language Models',
+    issuer: 'Google Cloud',
+    category: 'AI & Machine Learning',
+    skills: ['LLMs', 'Transformer Models'],
+  },
+  {
+    id: 'attention-mechanism',
+    title: 'Attention Mechanism & Sequence Models',
+    issuer: 'Google Cloud',
+    category: 'AI & Machine Learning',
+    skills: ['Attention Mechanism', 'Deep Learning'],
+  },
+  {
+    id: 'encoder-decoder',
+    title: 'Encoder-Decoder Architecture',
+    issuer: 'Google Cloud',
+    category: 'AI & Machine Learning',
+    skills: ['Encoder-Decoder', 'Seq2Seq'],
+  },
+  {
+    id: 'transformer-bert',
+    title: 'Transformer Models and BERT Model',
+    issuer: 'Google Cloud',
+    category: 'AI & Machine Learning',
+    skills: ['BERT', 'Transformers', 'NLP'],
+    highlight: true,
+  },
+  {
+    id: 'image-captioning',
+    title: 'Create Image Captioning Models',
+    issuer: 'Google Cloud',
+    category: 'AI & Machine Learning',
+    skills: ['Computer Vision', 'Multimodal AI'],
+  },
+  {
+    id: 'gen-ai-prompt-eng',
+    title: 'Generative AI: Prompt Engineering Concepts',
+    issuer: 'IBM / Coursera',
+    category: 'AI & Machine Learning',
+    skills: ['Prompt Engineering', 'AI Applications'],
+  },
+  {
+    id: 'intro-ai-ibm',
+    title: 'Introduction to Artificial Intelligence (AI)',
+    issuer: 'IBM / Coursera',
+    category: 'AI & Machine Learning',
+    skills: ['Artificial Intelligence', 'Machine Learning'],
+  },
+  {
+    id: 'python-data-science-ai',
+    title: 'Python for Data Science, AI & Development',
+    issuer: 'IBM / Coursera',
+    category: 'AI & Machine Learning',
+    skills: ['Python', 'Data Science', 'Pandas', 'NumPy'],
+    highlight: true,
+  },
+
+  // Software & Web Engineering
+  {
+    id: 'backend-node-express',
+    title: 'Developing Back-End Apps with Node.js and Express',
+    issuer: 'IBM / Coursera',
+    category: 'Software & Web Engineering',
+    skills: ['Node.js', 'Express.js', 'REST APIs', 'Backend'],
+    highlight: true,
+  },
+  {
+    id: 'frontend-react',
+    title: 'Developing Front-End Apps with React',
+    issuer: 'IBM / Coursera',
+    category: 'Software & Web Engineering',
+    skills: ['React.js', 'JSX', 'State Management', 'Frontend'],
+    highlight: true,
+  },
+  {
+    id: 'ai-microservices-serverless',
+    title: 'AI Application Development with Microservices & Serverless',
+    issuer: 'IBM / Coursera',
+    category: 'Software & Web Engineering',
+    skills: ['Microservices', 'Serverless', 'Docker', 'Cloud Architecture'],
+  },
+  {
+    id: 'python-project-ai-app',
+    title: 'Python Project for AI & Application Development',
+    issuer: 'IBM / Coursera',
+    category: 'Software & Web Engineering',
+    skills: ['Python', 'App Development', 'Flask'],
+  },
+  {
+    id: 'web-dev-html-css-js',
+    title: 'Introduction to Web Development with HTML, CSS, JavaScript',
+    issuer: 'IBM / Coursera',
+    category: 'Software & Web Engineering',
+    skills: ['HTML5', 'CSS3', 'JavaScript'],
+  },
+  {
+    id: 'git-github-essentials',
+    title: 'Git and GitHub Essentials',
+    issuer: 'IBM / Coursera',
+    category: 'Software & Web Engineering',
+    skills: ['Git', 'GitHub', 'Version Control'],
+  },
+
+  // Leadership & Workshops
+  {
+    id: 'robotics-workshop-lead',
+    title: 'Robotics & Embedded Systems Programming Workshop Lead',
+    issuer: 'Team Techno GIKI',
+    category: 'Leadership & Workshops',
+    skills: ['Workshop Facilitation', 'Embedded Systems', 'Arduino', 'Mentorship'],
+    highlight: true,
+  },
+  {
+    id: 'softcom-26-tech-head',
+    title: 'SoftCom \'26 Technical Operations Head & Competition Manager',
+    issuer: 'ACM GIKI Chapter',
+    category: 'Leadership & Workshops',
+    skills: ['Technical Operations', 'Event Lead', 'Competitive Programming'],
+    highlight: true,
+  },
+  {
+    id: 'bsg-misaali-uqaabi',
+    title: 'Misaali Uqaabi & Leadership Excellence Certificate',
+    issuer: 'DFT x BSG Leadership Program',
+    category: 'Leadership & Workshops',
+    skills: ['Leadership', 'Business Development', 'Strategic Management'],
+  }
+];
+

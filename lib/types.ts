@@ -43,3 +43,15 @@ export interface ResearchProject {
   }[];
   tags: string[];
 }
+
+export interface Certification {
+  id: string;
+  title: string;
+  issuer: string;
+  date?: string;
+  category: 'AI & Machine Learning' | 'Software & Web Engineering' | 'Hardware & Embedded' | 'Leadership & Workshops';
+  credentialUrl?: string;
+  skills?: string[];
+  highlight?: boolean;
+}
+
