@@ -1,10 +1,10 @@
-import { ExperienceItem, Project, SkillCategory, Award, ResearchProject, Certification } from './types';
+import { ExperienceItem, Project, SkillCategory, Award, ResearchProject, Certification, StatLabel, Recommendation, SocialLink } from './types';
 
 export const PERSONAL_INFO = {
   name: 'Rehmat Ali',
   role: 'Computer Engineering Undergraduate @ GIKI',
-  roleLine: 'Hardware/Software & AI tools Enthusiast | 3× Hackathon Winner | Undergraduate Researcher | Embedded Systems | Cloud & Quantum Computing | IoT',
-  summary: 'Moves across the stack from RISC-V firmware to full-stack web apps, with research in embedded systems security and a track record of shipping at hackathons.',
+  roleLine: 'Hardware/Software & AI/ML tools Enthusiast | 3× Hackathon Winner | Undergraduate Researcher | Embedded Systems | Cloud & Quantum Computing | IoT | Deep Learning | Tutor',
+  summary: 'Moves across the stack from RISC-V firmware to full-stack web apps, with research in embedded systems security & reliability and a track record of shipping at hackathons.',
   location: 'Skardu, Gilgit-Baltistan, Pakistan',
   email: 'rehmatalisabiry202@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/',
@@ -15,6 +15,7 @@ export const PERSONAL_INFO = {
   resumeUrl: 'https://drive.google.com/drive/folders/1SfJjzSFz6LdsbG2jBFS8O64u4PtbpMuS?usp=sharing',
   about: "Hi there! I am a Computer Engineering undergraduate at GIK Institute with hands-on experience across software, hardware, and AI domains. I have built and shipped full-stack web applications, worked with embedded systems and FPGA toolchains, and applied AI/ML techniques across real projects and research. As a 3× hackathon winner and active contributor to a formal binary code analysis research group, I am comfortable moving between layers of the stack — from low-level firmware to production web backends — and eager to contribute in a high-impact technical environment.",
 };
+
 
 export const RELEVANT_COURSES = [
   'Digital Logic Design',
@@ -76,7 +77,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'acm-executive',
-    role: 'Executive Committee Member',
+    role: 'Executive Council Member',
     organization: 'ACM GIKI Chapter',
     period: '2023 – Present',
     supervisors: undefined,
@@ -517,3 +518,103 @@ export const CERTIFICATIONS: Certification[] = [
     category: 'Technical & Workshops',
   }
 ];
+
+export const STATS_LABELS: StatLabel[] = [
+  {
+    label: 'Experiences',
+    value: '10+',
+    targetId: 'experience',
+    description: 'R&D, Internships, Leadership & Technical Roles',
+    iconName: 'Briefcase'
+  },
+  {
+    label: 'Certificates',
+    value: '25+',
+    targetId: 'certificates',
+    description: 'Google, DeepLearning.AI, GIKI & Institute Credentials',
+    iconName: 'Award'
+  },
+  {
+    label: 'Projects',
+    value: '15+',
+    targetId: 'projects',
+    description: 'Full-Stack Apps, Quantum AI, DSP & Hardware Firmware',
+    iconName: 'FolderGit2'
+  },
+  {
+    label: 'Hackathons',
+    value: '3',
+    targetId: 'awards',
+    description: '1st Place Quantum-AI, Best UI/UX & FinTech Winners',
+    iconName: 'Trophy'
+  },
+  {
+    label: 'Skills',
+    value: '50+',
+    targetId: 'skills',
+    description: 'Languages, Web Tech, FPGA/EDA & AI/ML Tools',
+    iconName: 'Cpu'
+  }
+];
+
+export const RECOMMENDATIONS: Recommendation[] = [
+  {
+    id: 'rec-zaheer-ahmed',
+    name: 'Zaheer Ahmed',
+    isVerified: true,
+    connection: '1st',
+    role: 'Computer Engineer',
+    dateAndRelation: "February 5, 2026, Zaheer was Rehmat's teacher",
+    text: [
+      'A hardworking and dedicated student.'
+    ],
+    initials: 'ZA'
+  },
+  {
+    id: 'rec-ahmar-rashid',
+    name: 'Ahmar Rashid',
+    isVerified: false,
+    connection: '1st',
+    role: 'Building @Meddixa | Founder & CEO @Anthrove | Professor @FCSE, GIK Institute',
+    dateAndRelation: "January 29, 2026, Ahmar was Rehmat's teacher",
+    text: [
+      'Rehmat Ali has an impressive portforlio, masha Allah.',
+      'I hope and beleive he will grow a lot in his career, insha Allah.'
+    ],
+    initials: 'AR'
+  }
+];
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    name: 'TikTok',
+    url: 'https://vt.tiktok.com/ZSCmYe92H/',
+    icon: 'tiktok',
+    handle: '@vt.tiktok'
+  },
+  {
+    name: 'Instagram',
+    url: 'https://www.instagram.com/aley.rhmt',
+    icon: 'instagram',
+    handle: '@aley.rhmt'
+  },
+  {
+    name: 'YouTube',
+    url: 'https://www.youtube.com/@rehmatali1512',
+    icon: 'youtube',
+    handle: '@rehmatali1512'
+  },
+  {
+    name: 'Facebook',
+    url: 'https://www.facebook.com/share/1Fps1TUUjS/',
+    icon: 'facebook',
+    handle: 'Rehmat Ali'
+  },
+  {
+    name: 'X (Twitter)',
+    url: 'https://x.com/rehmAtLI',
+    icon: 'twitter',
+    handle: '@rehmAtLI'
+  }
+];
+

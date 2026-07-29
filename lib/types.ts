@@ -58,4 +58,31 @@ export interface Certification {
   highlight?: boolean;
 }
 
+export interface StatLabel {
+  label: string;
+  value: string;
+  targetId: string;
+  description: string;
+  iconName: string;
+}
+
+export interface Recommendation {
+  id: string;
+  name: string;
+  isVerified?: boolean;
+  connection: string;
+  role: string;
+  dateAndRelation: string;
+  text: string[];
+  initials: string;
+}
+
+export interface SocialLink {
+  name: string;
+  url: string;
+  icon: 'tiktok' | 'instagram' | 'youtube' | 'facebook' | 'twitter' | 'linkedin' | 'github';
+  handle: string;
+}
+
+
 

@@ -38,10 +38,10 @@ export default function About() {
               </div>
               <div>
                 <h3 className="font-mono text-sm font-semibold text-neutral-900 dark:text-neutral-200">
-                  Binary Analysis & Formal Methods
+                  Advanced Binary Code Analysis
                 </h3>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
-                  Abstract interpretation and verification for secure RISC-V firmware target architectures.
+                  Abstract interpretation and verification for secure & reliable embedded systems firmware target architectures.
                 </p>
               </div>
             </div>
