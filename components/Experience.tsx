@@ -62,6 +62,11 @@ export default function Experience() {
                     <div className="text-amber-600 dark:text-amber-400 font-mono text-sm font-medium">
                       {exp.organization}
                     </div>
+                    {exp.location && (
+                      <div className="text-neutral-500 text-xs font-mono mt-0.5">
+                        {exp.location}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex items-center space-x-1 text-xs font-mono text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 px-3 py-1 rounded-full w-fit">

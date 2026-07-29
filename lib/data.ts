@@ -100,6 +100,32 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Drove digital organization, social media strategies, and business development operations.'
     ],
     tags: ['CRM Setting (Odoo/Notion)', 'AI Workflows', 'Business Development', 'Communication']
+  },
+  {
+    id: 'youth-impact-ambassador',
+    role: 'Campus Ambassador',
+    organization: 'Youth Impact · Part-time',
+    period: 'Apr 2026 – Jun 2026 · 3 mos',
+    location: 'Pakistan · Remote',
+    description: 'Markhor 2026 Youth Leadership Conference & Fellowship Program. Selected as Campus Ambassador for Markhor Conference 2026, leading campus outreach, awareness campaigns, and student engagement initiatives at GIKI.',
+    bullets: [
+      'Represented Youth Impact at GIKI for the Markhor 2026 Youth Leadership Conference & Fellowship Program.',
+      'Led campus outreach, awareness campaigns, and student engagement initiatives.'
+    ],
+    tags: ['Leadership', 'Outreach', 'Student Engagement', 'Event Management']
+  },
+  {
+    id: 'preply-tutor',
+    role: 'Mathematics Tutor',
+    organization: 'Preply · Part-time',
+    period: 'May 2026 – Present · 3 mos',
+    location: 'Pakistan · Remote',
+    description: 'Empowering students to master mathematics through logical problem-solving and analytical thinking. Successfully tutored over 100 students, utilizing engineering background to simplify complex equations and connect mathematical theories to real-world applications.',
+    bullets: [
+      'Tutored 100+ students in Mathematics, Calculus, Discrete Mathematics, and Analytical Skills.',
+      'Designed personalized, adaptable instruction connecting mathematical theories to real-world engineering applications.'
+    ],
+    tags: ['Discrete Mathematics', 'Calculus', 'Analytical Skills', 'Mentoring', 'Tutoring']
   }
 ];
 
@@ -240,7 +266,12 @@ export const AWARDS: Award[] = [
   },
   {
     title: 'DFT Scholarship Holder',
-    subtitle: 'Merit-Based Academic Scholarship at GIKI',
+    subtitle: 'Merit-Based Academic Scholarship',
+    highlight: false
+  },
+  {
+    title: 'Fauji Foundation Scholarship',
+    subtitle: 'Merit-Based Academic Scholarship',
     highlight: false
   }
 ];

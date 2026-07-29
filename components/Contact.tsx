@@ -184,37 +184,6 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Social Media Accounts Links Section */}
-            <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800/80 space-y-3">
-              <div className="flex items-center space-x-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                <Share2 className="w-4 h-4" />
-                <span>My Social Media Accounts</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {SOCIAL_LINKS.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/50 hover:border-amber-500/50 hover:bg-neutral-100/50 dark:hover:bg-neutral-800/40 text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 transition-all duration-200 group"
-                  >
-                    <div className="flex items-center space-x-2.5">
-                      <div className="p-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-800 group-hover:bg-amber-500/10 group-hover:text-amber-500 transition-colors">
-                        <SocialBrandIcon icon={social.icon} />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold font-mono leading-tight">{social.name}</div>
-                        <div className="text-[10px] text-neutral-400 dark:text-neutral-500">{social.handle}</div>
-                      </div>
-                    </div>
-                    <ExternalLink className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
             {/* Explanatory badge */}
             <div className="p-3.5 rounded-xl bg-amber-500/5 dark:bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-neutral-600 dark:text-neutral-300 flex items-start space-x-2.5">
               <Info className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
@@ -253,7 +222,17 @@ export default function Contact() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <>
+                  <div className="mb-6 space-y-1 border-b border-neutral-100 dark:border-neutral-800/80 pb-4">
+                    <h3 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                      Get in Touch
+                    </h3>
+                    <p className="text-xs text-amber-600 dark:text-amber-400 font-mono">
+                      Wants to discuss a project? send me a message.
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-xs font-mono text-neutral-600 dark:text-neutral-400 mb-1.5">
@@ -316,6 +295,7 @@ export default function Contact() {
                     )}
                   </button>
                 </form>
+                </>
               )}
             </div>
           </motion.div>

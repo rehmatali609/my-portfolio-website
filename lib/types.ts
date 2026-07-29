@@ -15,6 +15,7 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
+  location?: string;
   supervisors?: string;
   description: string;
   bullets: string[];
