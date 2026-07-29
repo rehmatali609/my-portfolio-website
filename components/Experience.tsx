@@ -1,23 +1,42 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { EXPERIENCES } from '@/lib/data';
-import { Briefcase, Calendar, UserCheck } from 'lucide-react';
+import { EXPERIENCES, PERSONAL_INFO } from '@/lib/data';
+import { Briefcase, Calendar, UserCheck, ExternalLink } from 'lucide-react';
 
 export default function Experience() {
   return (
     <section id="experience" className="py-20 border-t border-neutral-200 dark:border-neutral-800/60">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="mb-12">
-          <div className="flex items-center space-x-2 text-amber-600 dark:text-amber-400 font-mono text-xs uppercase tracking-wider mb-2">
-            <Briefcase className="w-4 h-4" />
-            <span>02 // Experience</span>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <div className="flex items-center space-x-2 text-amber-600 dark:text-amber-400 font-mono text-xs uppercase tracking-wider mb-2">
+              <Briefcase className="w-4 h-4" />
+              <span>02 // Experience</span>
+            </div>
+            <a
+              href={PERSONAL_INFO.linkedinExperienceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center space-x-3 text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 hover:text-amber-500 transition-colors"
+            >
+              <h2>Research, Engineering & Leadership Track</h2>
+              <ExternalLink className="w-6 h-6 text-amber-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            </a>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-            Research & Leadership Track
-          </h2>
+
+          <a
+            href={PERSONAL_INFO.linkedinExperienceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-mono text-neutral-600 dark:text-neutral-300 hover:text-amber-500 dark:hover:text-amber-400 hover:border-amber-500/40 transition-all duration-300 w-fit"
+          >
+            <span>View Experience on LinkedIn</span>
+            <ExternalLink className="w-3.5 h-3.5 text-amber-500" />
+          </a>
         </div>
+
 
         {/* Timeline */}
         <div className="relative border-l border-neutral-200 dark:border-neutral-800 ml-3 sm:ml-6 space-y-12">

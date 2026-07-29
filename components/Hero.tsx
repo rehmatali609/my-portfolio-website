@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { MapPin, ArrowRight, Mail, Terminal, Trophy, FileText } from 'lucide-react';
+import { MapPin, ArrowRight, Mail, Terminal, Trophy, FileText, Linkedin } from 'lucide-react';
 import { PERSONAL_INFO } from '@/lib/data';
 
 export default function Hero() {
@@ -39,8 +39,8 @@ export default function Hero() {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
                 {PERSONAL_INFO.name}
               </h1>
-              <p className="mt-3 text-lg sm:text-xl font-mono text-amber-600 dark:text-amber-400 font-medium">
-                {PERSONAL_INFO.role}
+              <p className="mt-3 text-sm sm:text-base font-mono text-amber-600 dark:text-amber-400 font-medium leading-normal">
+                {PERSONAL_INFO.roleLine}
               </p>
             </div>
 
@@ -73,6 +73,16 @@ export default function Hero() {
               </a>
 
               <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-2 px-4 py-3 rounded-lg border border-neutral-300 dark:border-neutral-800 bg-white/50 dark:bg-neutral-900/50 text-neutral-800 dark:text-neutral-200 font-mono text-sm hover:border-amber-500/50 hover:text-amber-500 dark:hover:text-amber-400 transition-all duration-300"
+              >
+                <Linkedin className="w-4 h-4 text-amber-500" />
+                <span>LinkedIn</span>
+              </a>
+
+              <a
                 href={PERSONAL_INFO.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -90,6 +100,7 @@ export default function Hero() {
                 <span>Get in Touch</span>
               </a>
             </div>
+
           </motion.div>
 
           {/* Right Profile Picture & Graphic Framing */}

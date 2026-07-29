@@ -46,12 +46,16 @@ export interface ResearchProject {
 
 export interface Certification {
   id: string;
+  number?: number;
   title: string;
   issuer: string;
   date?: string;
-  category: 'AI & Machine Learning' | 'Software & Web Engineering' | 'Hardware & Embedded' | 'Leadership & Workshops';
-  credentialUrl?: string;
+  credentialId?: string;
   skills?: string[];
+  description?: string;
+  category?: string;
+  credentialUrl?: string;
   highlight?: boolean;
 }
+
 

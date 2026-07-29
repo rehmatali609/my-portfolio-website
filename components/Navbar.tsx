@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
-import { FileText, Menu, X, Cpu } from 'lucide-react';
+import { FileText, Menu, X, Cpu, Linkedin } from 'lucide-react';
 import { PERSONAL_INFO } from '@/lib/data';
 
 const NAV_LINKS = [
@@ -15,7 +15,6 @@ const NAV_LINKS = [
   { name: 'Certificates', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
-
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -92,6 +91,17 @@ export default function Navbar() {
         {/* Action Controls */}
         <div className="hidden md:flex items-center space-x-3">
           <ThemeToggle />
+          
+          <a
+            href={PERSONAL_INFO.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="LinkedIn Profile"
+            className="p-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-amber-500 dark:hover:text-amber-400 hover:border-amber-500/40 transition-all duration-300"
+          >
+            <Linkedin className="w-4 h-4" />
+          </a>
+
           <a
             href={PERSONAL_INFO.resumeUrl}
             target="_blank"
@@ -102,6 +112,7 @@ export default function Navbar() {
             <span>Resume & CV</span>
           </a>
         </div>
+
 
         {/* Mobile Menu Button */}
         <div className="flex items-center space-x-2 md:hidden">

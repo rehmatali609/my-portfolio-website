@@ -2,14 +2,16 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CERTIFICATIONS } from '@/lib/data';
-import { Award, CheckCircle2, ShieldCheck, Sparkles, Code2, Cpu, Users } from 'lucide-react';
+import { CERTIFICATIONS, PERSONAL_INFO } from '@/lib/data';
+import { Award, ExternalLink, ShieldCheck, Sparkles, Code2, Cpu, Users, Layers, Video } from 'lucide-react';
 
 const CATEGORIES = [
   'All',
-  'AI & Machine Learning',
-  'Software & Web Engineering',
-  'Leadership & Workshops',
+  'Leadership & Soft Skills',
+  'Technical & Workshops',
+  'AI & Data Science',
+  'Hackathons & Competitions',
+  'Design & Media',
 ] as const;
 
 export default function Certificates() {
@@ -29,19 +31,24 @@ export default function Certificates() {
     if (issuer.includes('GIKI') || issuer.includes('Techno') || issuer.includes('ACM')) {
       return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
     }
+    if (issuer.includes('DigiSkills')) {
+      return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+    }
     return 'bg-neutral-800 text-neutral-300 border-neutral-700';
   };
 
-  const getCategoryIcon = (category: string) => {
+  const getCategoryIcon = (category?: string) => {
     switch (category) {
-      case 'AI & Machine Learning':
+      case 'AI & Data Science':
         return <Sparkles className="w-3.5 h-3.5" />;
-      case 'Software & Web Engineering':
-        return <Code2 className="w-3.5 h-3.5" />;
-      case 'Hardware & Embedded':
+      case 'Technical & Workshops':
         return <Cpu className="w-3.5 h-3.5" />;
-      case 'Leadership & Workshops':
+      case 'Leadership & Soft Skills':
         return <Users className="w-3.5 h-3.5" />;
+      case 'Hackathons & Competitions':
+        return <Award className="w-3.5 h-3.5" />;
+      case 'Design & Media':
+        return <Video className="w-3.5 h-3.5" />;
       default:
         return <ShieldCheck className="w-3.5 h-3.5" />;
     }
@@ -55,31 +62,53 @@ export default function Certificates() {
           <div>
             <div className="flex items-center space-x-2 text-amber-600 dark:text-amber-400 font-mono text-xs uppercase tracking-wider mb-2">
               <Award className="w-4 h-4" />
-              <span>07 // Professional Qualifications</span>
+              <span>07 // Qualifications</span>
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-              Certifications & Workshops
-            </h2>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-2 max-w-xl">
-              Verified certifications, technical specializations, and leadership workshops completed across AI, Full-Stack Software Engineering, and Embedded Systems.
+            
+            <div className="flex items-center space-x-3 group cursor-pointer">
+              <a
+                href={PERSONAL_INFO.linkedinCertificationsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-3 text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 hover:text-amber-500 transition-colors"
+              >
+                <h2>Licenses & certifications</h2>
+                <ExternalLink className="w-6 h-6 text-amber-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              </a>
+            </div>
+
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-2 max-w-2xl">
+              27 verified certificates of appreciation, course completion, licenses, and technical workshops earned during my academic journey. Click the section title or any card to view full credentials on LinkedIn.
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 ${
-                  selectedCategory === cat
-                    ? 'bg-amber-500 text-black font-semibold shadow-md shadow-amber-500/20'
-                    : 'bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 border border-neutral-200 dark:border-neutral-800'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Direct Link & Filter Pills */}
+          <div className="space-y-3">
+            <a
+              href={PERSONAL_INFO.linkedinCertificationsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-500 hover:bg-amber-500 hover:text-black transition-all duration-300 font-mono text-xs font-semibold w-fit"
+            >
+              <span>View All 27 on LinkedIn</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+
+            <div className="flex flex-wrap gap-1.5 max-w-md">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3 py-1 rounded-md text-xs font-mono transition-all duration-200 ${
+                    selectedCategory === cat
+                      ? 'bg-amber-500 text-black font-semibold shadow-sm'
+                      : 'bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 border border-neutral-200 dark:border-neutral-800'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -87,50 +116,70 @@ export default function Certificates() {
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <AnimatePresence mode="popLayout">
             {filteredCertifications.map((cert) => (
-              <motion.div
+              <motion.a
                 key={cert.id}
+                href={PERSONAL_INFO.linkedinCertificationsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.25 }}
                 className={`group relative p-5 rounded-xl border flex flex-col justify-between transition-all duration-300 ${
                   cert.highlight
-                    ? 'border-amber-500/40 bg-gradient-to-b from-amber-500/5 to-transparent dark:from-amber-500/10 dark:to-neutral-900/40'
-                    : 'border-neutral-200 dark:border-neutral-800/80 bg-white dark:bg-neutral-900/50 hover:border-neutral-400 dark:hover:border-neutral-700'
+                    ? 'border-amber-500/40 bg-gradient-to-b from-amber-500/5 to-transparent dark:from-amber-500/10 dark:to-neutral-900/40 shadow-sm'
+                    : 'border-neutral-200 dark:border-neutral-800/80 bg-white dark:bg-neutral-900/50 hover:border-amber-500/40 dark:hover:border-amber-500/40'
                 }`}
               >
                 <div className="space-y-3">
-                  {/* Top Badges */}
+                  {/* Top Header: Badge Number & Issuer */}
                   <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                      #{cert.number}
+                    </span>
+
                     <span
                       className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${getIssuerBadgeStyle(
                         cert.issuer
                       )}`}
                     >
                       <ShieldCheck className="w-3 h-3" />
-                      <span>{cert.issuer}</span>
+                      <span className="truncate max-w-[140px]">{cert.issuer}</span>
                     </span>
-
-                    {cert.highlight && (
-                      <span className="flex items-center space-x-1 text-[10px] font-mono text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
-                        <Sparkles className="w-3 h-3" />
-                        <span>Featured</span>
-                      </span>
-                    )}
                   </div>
 
                   {/* Title */}
                   <h3 className="font-bold text-base text-neutral-900 dark:text-neutral-100 group-hover:text-amber-500 transition-colors leading-snug">
                     {cert.title}
                   </h3>
+
+                  {/* Date & Credential ID */}
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-neutral-500 dark:text-neutral-400">
+                    {cert.date && <span>{cert.date}</span>}
+                    {cert.credentialId && (
+                      <span className="bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded text-[10px] text-neutral-600 dark:text-neutral-300">
+                        ID: {cert.credentialId}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Description snippet if available */}
+                  {cert.description && (
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
+                      {cert.description}
+                    </p>
+                  )}
                 </div>
 
-                {/* Category & Skill tags */}
+                {/* Footer Category & Skill tags */}
                 <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800/60 space-y-2">
-                  <div className="flex items-center space-x-1.5 text-xs text-neutral-500 dark:text-neutral-400 font-mono">
-                    {getCategoryIcon(cert.category)}
-                    <span>{cert.category}</span>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-1.5 text-xs text-neutral-500 dark:text-neutral-400 font-mono">
+                      {getCategoryIcon(cert.category)}
+                      <span>{cert.category}</span>
+                    </div>
+                    <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-amber-500 transition-colors" />
                   </div>
 
                   {cert.skills && cert.skills.length > 0 && (
@@ -146,7 +195,7 @@ export default function Certificates() {
                     </div>
                   )}
                 </div>
-              </motion.div>
+              </motion.a>
             ))}
           </AnimatePresence>
         </motion.div>
