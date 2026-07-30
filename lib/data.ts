@@ -677,14 +677,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const FEATURED_PROOFS = [
   {
     id: 'proof-1',
-    title: 'AI Quantum Leap 2025 Hackathon',
-    subtitle: 'GDGoC GIKI AI Quantum Leap 1st Place & Participation Certificates + Stage Award',
-    image: '/honors/ai-quantum-leap-2025.png',
-    category: 'Hackathon Award',
-    date: '2025'
-  },
-  {
-    id: 'proof-2',
     title: 'Team Techno Event Head Recognition',
     subtitle: 'Team Techno Ideathon Workshop Lead & Event Head Certificate Presentation',
     image: '/honors/team-techno-ideathon-head.png',
@@ -692,11 +684,19 @@ export const FEATURED_PROOFS = [
     date: '2025'
   },
   {
-    id: 'proof-3',
+    id: 'proof-2',
     title: 'Misaali Uqaabi Leadership Honor',
     subtitle: 'Misaali Uqaabi Excellence Honor Banner (BSG & Dalda Foundation Trust)',
     image: '/honors/misaali-uqaabi-bsg.jpg',
     category: 'Excellence Award',
+    date: '2025'
+  },
+  {
+    id: 'proof-3',
+    title: 'AI Quantum Leap 2025 Hackathon',
+    subtitle: 'GDGoC GIKI AI Quantum Leap 1st Place & Participation Certificates + Stage Award',
+    image: '/honors/ai-quantum-leap-2025.png',
+    category: 'Hackathon Award',
     date: '2025'
   },
   {
