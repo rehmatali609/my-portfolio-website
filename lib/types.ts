@@ -8,6 +8,8 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
+  proofImage?: string;
+  proofCaption?: string;
 }
 
 export interface ExperienceItem {
@@ -20,6 +22,8 @@ export interface ExperienceItem {
   description: string;
   bullets: string[];
   tags: string[];
+  proofImage?: string;
+  proofCaption?: string;
 }
 
 export interface SkillCategory {
@@ -32,6 +36,8 @@ export interface Award {
   subtitle: string;
   year?: string;
   highlight?: boolean;
+  proofImage?: string;
+  proofCaption?: string;
 }
 
 export interface ResearchProject {
@@ -57,6 +63,8 @@ export interface Certification {
   category?: string;
   credentialUrl?: string;
   highlight?: boolean;
+  proofImage?: string;
+  proofCaption?: string;
 }
 
 export interface StatLabel {

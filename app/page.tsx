@@ -11,10 +11,11 @@ import Certificates from '@/components/Certificates';
 import Recommendations from '@/components/Recommendations';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import ScrollToAbout from '@/components/ScrollToAbout';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-neutral-950 text-neutral-100 selection:bg-amber-500 selection:text-black">
+    <main className="min-h-screen bg-neutral-950 text-neutral-100 selection:bg-amber-500 selection:text-black relative">
       <Navbar />
       <Hero />
       <Stats />
@@ -28,6 +29,7 @@ export default function Home() {
       <Recommendations />
       <Contact />
       <Footer />
+      <ScrollToAbout />
     </main>
   );
 }

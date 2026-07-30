@@ -3,8 +3,8 @@ import { ExperienceItem, Project, SkillCategory, Award, ResearchProject, Certifi
 export const PERSONAL_INFO = {
   name: 'Rehmat Ali',
   role: 'Computer Engineering Undergraduate @ GIKI',
-  roleLine: 'Hardware/Software & AI/ML tools Enthusiast | 3× Hackathon Winner | Undergraduate Researcher | Embedded Systems | Cloud & Quantum Computing | IoT | Deep Learning | Tutor',
-  summary: 'Moves across the stack from RISC-V firmware to full-stack web apps, with research in embedded systems security & reliability and a track record of shipping at hackathons.',
+  roleLine: 'Hardware/Software & AI/ML tools Enthusiast | 3× Hackathon Winner | Undergraduate Researcher | Embedded Systems Security & Reliability | Cloud & Quantum Computing | IoT | Deep Learning | Tutor',
+  summary: 'Moves across the stack from firmware to full-stack web apps, with research focused on embedded systems security & reliability (evaluating RISC-V target architectures) and a track record of shipping at hackathons.',
   location: 'Skardu, Gilgit-Baltistan, Pakistan',
   email: 'rehmatalisabiry202@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/',
@@ -13,7 +13,7 @@ export const PERSONAL_INFO = {
   linkedinCertificationsUrl: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/details/certifications/',
   github: 'https://github.com/rehmatali609',
   resumeUrl: 'https://drive.google.com/drive/folders/1SfJjzSFz6LdsbG2jBFS8O64u4PtbpMuS?usp=sharing',
-  about: "Hi there! I am a Computer Engineering undergraduate at GIK Institute with hands-on experience across software, hardware, and AI domains. I have built and shipped full-stack web applications, worked with embedded systems and FPGA toolchains, and applied AI/ML techniques across real projects and research. As a 3× hackathon winner and active contributor to a formal binary code analysis research group, I am comfortable moving between layers of the stack — from low-level firmware to production web backends — and eager to contribute in a high-impact technical environment.",
+  about: "Hi there! I am a Computer Engineering undergraduate at GIK Institute with hands-on experience across software, hardware, and AI domains. I have built and shipped full-stack web applications, worked with embedded systems and FPGA toolchains, and applied AI/ML techniques across real projects and research. As a 3× hackathon winner and active undergraduate researcher focusing on embedded systems security & reliability (leveraging RISC-V target architectures and formal binary analysis), I am comfortable moving between layers of the stack — from low-level firmware to production web backends — and eager to contribute in a high-impact technical environment.",
 };
 
 
@@ -54,13 +54,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     organization: 'ARES Research Group, GIKI',
     period: 'Mar 2026 – Present',
     supervisors: 'Dr. Muhammad Irfan & Dr. Fahad Bin Muslim',
-    description: 'Contributing to binary code analysis research focused on security and reliability in embedded systems.',
+    description: 'Contributing to research focused primarily on embedded systems security and reliability through formal binary code analysis.',
     bullets: [
-      'Evaluating binary analysis tooling (OOAnalyzer, Ramblr) on compiled C++ codebases.',
+      'Researching formal methods and binary code analysis techniques to enhance embedded systems security & reliability.',
+      'Evaluating reverse-engineering and binary analysis tooling (OOAnalyzer, Ramblr) on compiled C++ codebases.',
       'Applying abstract interpretation and formal verification techniques to RISC-V firmware target architectures.',
       'Developing SMT-based translation validation workflows for verified firmware compilation.'
     ],
-    tags: ['RISC-V', 'Binary Analysis', 'Formal Verification', 'C++', 'SMT Solvers']
+    tags: ['Embedded Security', 'Systems Reliability', 'Binary Analysis', 'Formal Verification', 'RISC-V', 'SMT Solvers']
   },
   {
     id: 'techno-director',
@@ -73,7 +74,9 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Architected programming modules for RC Cars, Line Following Robots, and Obstacle Avoidance systems using Arduino & Embedded C.',
       'Organized and led an intensive 3-day hands-on robotics programming workshop for 25+ students.'
     ],
-    tags: ['Embedded C', 'Arduino', 'Robotics', 'Microcontrollers', 'PID Control']
+    tags: ['Embedded C', 'Arduino', 'Robotics', 'Microcontrollers', 'PID Control'],
+    proofImage: '/honors/team-techno-ideathon-head.png',
+    proofCaption: 'Event Head Recognition Certificate Presentation @ Team Techno Ideathon Workshop'
   },
   {
     id: 'acm-executive',
@@ -99,7 +102,9 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Configured CRM pipelines (Odoo, Kit, Notion) and integrated AI-assisted communication workflows for partner engagement.',
       'Drove digital organization, social media strategies, and business development operations.'
     ],
-    tags: ['CRM Setting (Odoo/Notion)', 'AI Workflows', 'Business Development', 'Communication']
+    tags: ['CRM Setting (Odoo/Notion)', 'AI Workflows', 'Business Development', 'Communication'],
+    proofImage: '/honors/misaali-uqaabi-bsg.jpg',
+    proofCaption: 'Misaali Uqaabi Leadership Excellence Award - BSG & Dalda Foundation Trust'
   },
   {
     id: 'youth-impact-ambassador',
@@ -139,7 +144,9 @@ export const PROJECTS: Project[] = [
     award: '1st Place Winner @ Hackathon',
     githubUrl: '#',
     liveUrl: '#',
-    featured: true
+    featured: true,
+    proofImage: '/honors/ai-quantum-leap-2025.png',
+    proofCaption: '1st Place Certificates & Award Handover Photo @ GDGoC GIKI AI Quantum Leap 2025'
   },
   {
     id: 'quicklearn',
@@ -164,6 +171,24 @@ export const PROJECTS: Project[] = [
     featured: true
   },
   {
+    id: 'dsp-radar',
+    title: 'DSP Radar Processing Framework',
+    tagline: 'Adaptive Clutter Mitigation & CFAR Target Detection',
+    description: 'MATLAB DSP suite implementing LFM pulse generation, Chebyshev windowed matched filtering (41 dB sidelobe suppression), MTI + LMS clutter cancellation, and CA/OS/GO-CFAR detection.',
+    tags: ['MATLAB', 'Digital Signal Processing', 'LFM Waveforms', 'Adaptive Filtering', 'CFAR'],
+    githubUrl: '#',
+    featured: false
+  },
+  {
+    id: 'pca-stock',
+    title: 'PCA Stock Market Dimensionality Reduction',
+    tagline: 'High-Precision Covariance Eigendecomposition Framework',
+    description: 'Eigendecomposition framework retaining 85–90% variance across multi-asset financial series, validated to 1e-13 numerical precision with robustness testing at 10 dB SNR.',
+    tags: ['MATLAB', 'Linear Algebra', 'PCA', 'Data Analysis', 'Numerical Methods'],
+    githubUrl: '#',
+    featured: false
+  },
+  {
     id: 'colorchat',
     title: 'ColorChat',
     tagline: 'Real-Time Concurrent Messaging Platform',
@@ -182,42 +207,24 @@ export const PROJECTS: Project[] = [
     githubUrl: '#',
     liveUrl: '#',
     featured: false
-  },
-  {
-    id: 'dsp-radar',
-    title: 'DSP Radar Processing Framework',
-    tagline: 'Adaptive Clutter Mitigation & CFAR Target Detection',
-    description: 'MATLAB DSP suite implementing LFM pulse generation, Chebyshev windowed matched filtering (41 dB sidelobe suppression), MTI + LMS clutter cancellation, and CA/OS/GO-CFAR detection.',
-    tags: ['MATLAB', 'Digital Signal Processing', 'LFM Waveforms', 'Adaptive Filtering', 'CFAR'],
-    githubUrl: '#',
-    featured: false
-  },
-  {
-    id: 'pca-stock',
-    title: 'PCA Stock Market Dimensionality Reduction',
-    tagline: 'High-Precision Covariance Eigendecomposition Framework',
-    description: 'Eigendecomposition framework retaining 85–90% variance across multi-asset financial series, validated to 1e-13 numerical precision with robustness testing at 10 dB SNR.',
-    tags: ['MATLAB', 'Linear Algebra', 'PCA', 'Data Analysis', 'Numerical Methods'],
-    githubUrl: '#',
-    featured: false
   }
 ];
 
 export const RESEARCH: ResearchProject = {
-  title: 'Advanced Binary Code Analysis for Enhanced Security & Reliability in Embedded Systems',
+  title: 'Embedded Systems Security & Reliability via Advanced Formal Binary Code Analysis',
   collaborators: 'ARES Group, GIKI × NESCOM',
-  overview: 'Dual-phase research targeting the security and formal correctness of compiled binary firmware operating on embedded RISC-V architectures.',
+  overview: 'Dual-phase research focused on embedded systems security vulnerabilities and formal reliability correctness, using RISC-V as the primary evaluation target architecture.',
   phases: [
     {
-      phase: 'Phase 1: Empirical Tool Evaluation',
-      details: 'Comparative assessment of reverse-engineering and binary analysis frameworks (including OOAnalyzer and Ramblr) on optimized C++ binaries to measure recovery fidelity.'
+      phase: 'Phase 1: Empirical Tool & Vulnerability Evaluation',
+      details: 'Comparative assessment of reverse-engineering and binary analysis frameworks (including OOAnalyzer and Ramblr) on compiled C++ codebases to measure recovery fidelity and identify security flaws.'
     },
     {
-      phase: 'Phase 2: Formal Verification & Validation',
-      details: 'Applying abstract interpretation methods and SMT-based translation validation to prove semantic equivalence and safety invariants in RISC-V machine code.'
+      phase: 'Phase 2: Formal Verification & Reliability Validation',
+      details: 'Applying abstract interpretation methods and SMT-based translation validation to prove semantic equivalence and safety invariants in RISC-V firmware target architectures.'
     }
   ],
-  tags: ['RISC-V', 'Binary Analysis', 'Formal Verification', 'Abstract Interpretation', 'SMT Solvers', 'Embedded Security']
+  tags: ['Embedded Security', 'Systems Reliability', 'Binary Analysis', 'Formal Verification', 'RISC-V Architecture', 'SMT Solvers']
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -247,22 +254,30 @@ export const AWARDS: Award[] = [
   {
     title: '3× Hackathon Winner',
     subtitle: '1st Place Quantum-AI Portfolio Tool, Best UI/UX QuickLearn, 3rd Place Kirayadar',
-    highlight: true
+    highlight: true,
+    proofImage: '/honors/ai-quantum-leap-2025.png',
+    proofCaption: '1st Place & Tri Meca Winner Certificates + Stage Award Presentation @ GDGoC GIKI AI Quantum Leap 2025'
   },
   {
     title: 'Intellectual Excellence Certificate',
     subtitle: 'Ghulam Ishaq Khan Institute (GIKI)',
-    highlight: true
+    highlight: true,
+    proofImage: '/honors/wilayat-coders-award.jpg',
+    proofCaption: 'Stage Award Presentation with GIKI Leadership & Faculty'
   },
   {
     title: 'Misaali Uqaabi',
     subtitle: 'DFT x BSG Leadership Program Excellence Award',
-    highlight: false
+    highlight: false,
+    proofImage: '/honors/misaali-uqaabi-bsg.jpg',
+    proofCaption: 'Misaali Uqaabi Excellence Honor - BSG Leadership & Dalda Foundation Trust'
   },
   {
     title: 'Workshop Lead & Event Head Recognition',
     subtitle: 'SoftCom \'26 Technical Operations & Techno Robotics Workshop',
-    highlight: false
+    highlight: false,
+    proofImage: '/honors/team-techno-ideathon-head.png',
+    proofCaption: 'Event Head & Workshop Lead Recognition Certificate Presentation @ Team Techno Ideathon'
   },
   {
     title: 'DFT Scholarship Holder',
@@ -287,6 +302,8 @@ export const CERTIFICATIONS: Certification[] = [
     description: 'Recognized, Misaali Uqaabi, my capability in learning and participating in activities during the three-month Youth Leadership Development Program, I actively engaged.',
     category: 'Leadership & Soft Skills',
     highlight: true,
+    proofImage: '/honors/misaali-uqaabi-bsg.jpg',
+    proofCaption: 'Misaali Uqaabi Official Honor Banner - Dalda Foundation Trust & BSG Leadership'
   },
   {
     id: 'cert-2',
@@ -297,6 +314,8 @@ export const CERTIFICATIONS: Certification[] = [
     description: 'During the three-month Youth Leadership Development Program Certificate, I actively engaged in learning activities grounded in the Quran and Sunnah.',
     category: 'Leadership & Soft Skills',
     highlight: true,
+    proofImage: '/honors/misaali-uqaabi-bsg.jpg',
+    proofCaption: 'Misaali Uqaabi Official Honor Banner - Dalda Foundation Trust & BSG Leadership'
   },
   {
     id: 'cert-3',
@@ -307,6 +326,8 @@ export const CERTIFICATIONS: Certification[] = [
     skills: ['Interpersonal Skills', 'Communication', '+2 skills'],
     description: 'Gained hands-on experience on the usage of AR/VR gadgets and attended sessions for various professionals.',
     category: 'Technical & Workshops',
+    proofImage: '/honors/arvr-workshop-giki.jpg',
+    proofCaption: 'AR/VR and Digital Twin Workshop Certificate Handover Ceremony @ GIKI'
   },
   {
     id: 'cert-4',
@@ -318,6 +339,8 @@ export const CERTIFICATIONS: Certification[] = [
     description: 'Awarded a certificate of achievement to our team, Tri Meca, proudly presenting our project and winning Best UX/UI Design.',
     category: 'Hackathons & Competitions',
     highlight: true,
+    proofImage: '/honors/ai-quantum-leap-2025.png',
+    proofCaption: 'Certificates of Achievement & Participation @ GDGoC GIKI AI Quantum Leap 2025'
   },
   {
     id: 'cert-5',
@@ -329,6 +352,8 @@ export const CERTIFICATIONS: Certification[] = [
     description: 'GIK Institute recognized my participation in Intellectual Excellence 2023-24 and co-curricular activities during my academic journey. Received recognition certificate by Pro-Rector.',
     category: 'Leadership & Soft Skills',
     highlight: true,
+    proofImage: '/honors/wilayat-coders-award.jpg',
+    proofCaption: 'Wilayat Coders Team Award Presentation with GIKI Pro-Rector & Faculty'
   },
   {
     id: 'cert-6',
@@ -646,6 +671,49 @@ export const SOCIAL_LINKS: SocialLink[] = [
     url: 'https://x.com/rehmAtLI',
     icon: 'twitter',
     handle: '@rehmAtLI'
+  }
+];
+
+export const FEATURED_PROOFS = [
+  {
+    id: 'proof-1',
+    title: 'AI Quantum Leap 2025 Hackathon',
+    subtitle: '1st Place Winner & Participation Certificates + Stage Award Ceremony @ GDGoC GIKI',
+    image: '/honors/ai-quantum-leap-2025.png',
+    category: 'Hackathon Award',
+    date: '2025'
+  },
+  {
+    id: 'proof-2',
+    title: 'Team Techno Event Head Recognition',
+    subtitle: 'Recognition Certificate Presentation @ Team Techno Ideathon Workshop',
+    image: '/honors/team-techno-ideathon-head.png',
+    category: 'Leadership & Event Head',
+    date: '2025'
+  },
+  {
+    id: 'proof-3',
+    title: 'Misaali Uqaabi Leadership Honor',
+    subtitle: 'DFT x BSG Youth Leadership Program Excellence Honor',
+    image: '/honors/misaali-uqaabi-bsg.jpg',
+    category: 'Excellence Award',
+    date: '2025'
+  },
+  {
+    id: 'proof-4',
+    title: 'AR/VR & Digital Twin Workshop',
+    subtitle: 'Certificate Presentation Ceremony @ GIKI Institute',
+    image: '/honors/arvr-workshop-giki.jpg',
+    category: 'Technical Workshop',
+    date: '2024'
+  },
+  {
+    id: 'proof-5',
+    title: 'Wilayat Coders Hackathon Award',
+    subtitle: 'Team Award Presentation with GIKI Pro-Rector & Faculty',
+    image: '/honors/wilayat-coders-award.jpg',
+    category: 'Hackathon & Team Competition',
+    date: '2024 - 2025'
   }
 ];
 

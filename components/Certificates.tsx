@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CERTIFICATIONS, PERSONAL_INFO } from '@/lib/data';
-import { Award, ExternalLink, ShieldCheck, Sparkles, Code2, Cpu, Users, Layers, Video } from 'lucide-react';
+import { CERTIFICATIONS, PERSONAL_INFO, FEATURED_PROOFS } from '@/lib/data';
+import { Award, ExternalLink, ShieldCheck, Sparkles, Cpu, Users, Video, Camera, X, CheckCircle2 } from 'lucide-react';
 
 const CATEGORIES = [
   'All',
@@ -16,10 +17,22 @@ const CATEGORIES = [
 
 export default function Certificates() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [activeProof, setActiveProof] = useState<{
+    image: string;
+    title: string;
+    caption?: string;
+  } | null>(null);
 
-  const filteredCertifications = selectedCategory === 'All'
+  const rawCertifications = selectedCategory === 'All'
     ? CERTIFICATIONS
     : CERTIFICATIONS.filter(c => c.category === selectedCategory);
+
+  // Bring all highlighted items to the top while preserving original order within groups
+  const filteredCertifications = [...rawCertifications].sort((a, b) => {
+    if (a.highlight && !b.highlight) return -1;
+    if (!a.highlight && b.highlight) return 1;
+    return 0;
+  });
 
   const getIssuerBadgeStyle = (issuer: string) => {
     if (issuer.includes('Google')) {
@@ -62,7 +75,7 @@ export default function Certificates() {
           <div>
             <div className="flex items-center space-x-2 text-amber-600 dark:text-amber-400 font-mono text-xs uppercase tracking-wider mb-2">
               <Award className="w-4 h-4" />
-              <span>07 // Qualifications</span>
+              <span>07 // Verified Proof & Qualifications</span>
             </div>
             
             <div className="flex items-center space-x-3 group cursor-pointer">
@@ -72,13 +85,13 @@ export default function Certificates() {
                 rel="noopener noreferrer"
                 className="flex items-center space-x-3 text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 hover:text-amber-500 transition-colors"
               >
-                <h2>Licenses & certifications</h2>
+                <h2>Licenses, Certifications & Photographic Evidence</h2>
                 <ExternalLink className="w-6 h-6 text-amber-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </a>
             </div>
 
             <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-2 max-w-2xl">
-              27 verified certificates of appreciation, course completion, licenses, and technical workshops earned during my academic journey. Click the section title or any card to view full credentials on LinkedIn.
+              27 verified certificates of appreciation, course completion, licenses, and technical workshops. Featured below are actual stage presentation photos and award certificates providing undisputed social proof.
             </p>
           </div>
 
@@ -109,6 +122,58 @@ export default function Certificates() {
                 </button>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Featured Visual Proof Gallery Banner */}
+        <div className="mb-14 p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 via-neutral-900/80 to-neutral-950 border border-amber-500/30 shadow-xl">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-2">
+              <Camera className="w-5 h-5 text-amber-400" />
+              <h3 className="text-lg font-bold text-white tracking-wide">
+                Featured Stage Ceremonies & Award Proof
+              </h3>
+            </div>
+            <span className="text-xs font-mono text-amber-400/90 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
+              5 Photographic Evidences
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {FEATURED_PROOFS.map((proof) => (
+              <div
+                key={proof.id}
+                onClick={() =>
+                  setActiveProof({
+                    image: proof.image,
+                    title: proof.title,
+                    caption: proof.subtitle,
+                  })
+                }
+                className="group relative rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950/90 hover:border-amber-500/60 cursor-pointer transition-all duration-300 hover:scale-[1.02] shadow-md"
+              >
+                <div className="relative h-32 w-full bg-neutral-900">
+                  <Image
+                    src={proof.image}
+                    alt={proof.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />
+                  <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-black/70 text-amber-400 backdrop-blur-sm border border-amber-500/30">
+                    {proof.category}
+                  </span>
+                </div>
+                <div className="p-3">
+                  <h4 className="font-bold text-xs text-white group-hover:text-amber-400 transition-colors line-clamp-1">
+                    {proof.title}
+                  </h4>
+                  <p className="text-[11px] text-neutral-400 line-clamp-2 mt-0.5 font-mono">
+                    {proof.subtitle}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -170,6 +235,27 @@ export default function Certificates() {
                       {cert.description}
                     </p>
                   )}
+
+                  {/* Photo Proof Trigger Button if available */}
+                  {cert.proofImage && (
+                    <div className="pt-1">
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setActiveProof({
+                            image: cert.proofImage!,
+                            title: cert.title,
+                            caption: cert.proofCaption,
+                          });
+                        }}
+                        className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors"
+                      >
+                        <Camera className="w-3.5 h-3.5" />
+                        <span>View Photo Proof</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {/* Footer Category & Skill tags */}
@@ -200,6 +286,74 @@ export default function Certificates() {
           </AnimatePresence>
         </motion.div>
       </div>
+
+      {/* Lightbox Modal for Photo Proof */}
+      <AnimatePresence>
+        {activeProof && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+            onClick={() => setActiveProof(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className="relative max-w-4xl w-full bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setActiveProof(null)}
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-neutral-800/80 text-neutral-300 hover:text-white hover:bg-neutral-700 transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {/* Image Container */}
+              <div className="relative w-full max-h-[70vh] min-h-[320px] bg-neutral-950 flex items-center justify-center">
+                <Image
+                  src={activeProof.image}
+                  alt={activeProof.title}
+                  width={1200}
+                  height={800}
+                  className="w-full max-h-[70vh] object-contain"
+                />
+              </div>
+
+              {/* Caption Footer */}
+              <div className="p-6 bg-neutral-900 border-t border-neutral-800 flex items-start justify-between flex-wrap gap-4">
+                <div>
+                  <div className="flex items-center space-x-2 mb-1">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                      Verified Ceremony Photo
+                    </span>
+                    <h3 className="font-bold text-lg text-white">
+                      {activeProof.title}
+                    </h3>
+                  </div>
+                  {activeProof.caption && (
+                    <p className="text-sm text-neutral-400 font-mono">
+                      {activeProof.caption}
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  onClick={() => setActiveProof(null)}
+                  className="px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors"
+                >
+                  Close Preview
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
