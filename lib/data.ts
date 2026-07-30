@@ -678,7 +678,7 @@ export const FEATURED_PROOFS = [
   {
     id: 'proof-1',
     title: 'AI Quantum Leap 2025 Hackathon',
-    subtitle: '1st Place Winner & Participation Certificates + Stage Award Ceremony @ GDGoC GIKI',
+    subtitle: 'GDGoC GIKI AI Quantum Leap 1st Place & Participation Certificates + Stage Award',
     image: '/honors/ai-quantum-leap-2025.png',
     category: 'Hackathon Award',
     date: '2025'
@@ -686,7 +686,7 @@ export const FEATURED_PROOFS = [
   {
     id: 'proof-2',
     title: 'Team Techno Event Head Recognition',
-    subtitle: 'Recognition Certificate Presentation @ Team Techno Ideathon Workshop',
+    subtitle: 'Team Techno Ideathon Workshop Lead & Event Head Certificate Presentation',
     image: '/honors/team-techno-ideathon-head.png',
     category: 'Leadership & Event Head',
     date: '2025'
@@ -694,7 +694,7 @@ export const FEATURED_PROOFS = [
   {
     id: 'proof-3',
     title: 'Misaali Uqaabi Leadership Honor',
-    subtitle: 'DFT x BSG Youth Leadership Program Excellence Honor',
+    subtitle: 'Misaali Uqaabi Excellence Honor Banner (BSG & Dalda Foundation Trust)',
     image: '/honors/misaali-uqaabi-bsg.jpg',
     category: 'Excellence Award',
     date: '2025'
@@ -702,7 +702,7 @@ export const FEATURED_PROOFS = [
   {
     id: 'proof-4',
     title: 'AR/VR & Digital Twin Workshop',
-    subtitle: 'Certificate Presentation Ceremony @ GIKI Institute',
+    subtitle: 'AR/VR & Digital Twin Workshop Certificate @ GIKI',
     image: '/honors/arvr-workshop-giki.jpg',
     category: 'Technical Workshop',
     date: '2024'
@@ -710,7 +710,7 @@ export const FEATURED_PROOFS = [
   {
     id: 'proof-5',
     title: 'Wilayat Coders Hackathon Award',
-    subtitle: 'Team Award Presentation with GIKI Pro-Rector & Faculty',
+    subtitle: 'Wilayat Coders Team Award Presentation with GIKI Leadership',
     image: '/honors/wilayat-coders-award.jpg',
     category: 'Hackathon & Team Competition',
     date: '2024 - 2025'
