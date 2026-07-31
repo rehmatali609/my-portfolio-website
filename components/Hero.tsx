@@ -58,7 +58,7 @@ export default function Hero() {
               <span className="text-neutral-300 dark:text-neutral-700">•</span>
               <span className="flex items-center space-x-1.5">
                 <Terminal className="w-4 h-4 text-amber-500" />
-                <span>RISC-V & Formal Verification</span>
+                <span>RISC-V | 8051 | FPGA</span>
               </span>
             </div>
 

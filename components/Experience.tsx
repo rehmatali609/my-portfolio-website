@@ -101,25 +101,6 @@ export default function Experience() {
                   ))}
                 </ul>
 
-                {/* Proof Trigger if available */}
-                {exp.proofImage && (
-                  <div className="pt-2">
-                    <button
-                      onClick={() =>
-                        setActiveProof({
-                          image: exp.proofImage!,
-                          title: `${exp.role} - ${exp.organization}`,
-                          caption: exp.proofCaption,
-                        })
-                      }
-                      className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500 hover:text-black transition-all"
-                    >
-                      <Camera className="w-3.5 h-3.5" />
-                      <span>View Ceremony / Award Proof</span>
-                    </button>
-                  </div>
-                )}
-
                 {/* Tech Pills */}
                 <div className="flex flex-wrap gap-2 pt-3">
                   {exp.tags.map((tag) => (

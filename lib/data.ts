@@ -4,7 +4,7 @@ export const PERSONAL_INFO = {
   name: 'Rehmat Ali',
   role: 'Computer Engineering Undergraduate @ GIKI',
   roleLine: 'Hardware/Software & AI/ML tools Enthusiast | 3× Hackathon Winner | Undergraduate Researcher | Embedded Systems Security & Reliability | Cloud & Quantum Computing | IoT | Deep Learning | Tutor',
-  summary: 'Moves across the stack from firmware to full-stack web apps, with research focused on embedded systems security & reliability (evaluating RISC-V target architectures) and a track record of shipping at hackathons.',
+  summary: 'Moves across the stack from firmware to full-stack web apps, with research focused on advanced binary code analysis (evaluating embedded systems security & reliability) and a track record of shipping at hackathons.',
   location: 'Skardu, Gilgit-Baltistan, Pakistan',
   email: 'rehmatalisabiry202@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/',
@@ -13,7 +13,7 @@ export const PERSONAL_INFO = {
   linkedinCertificationsUrl: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/details/certifications/',
   github: 'https://github.com/rehmatali609',
   resumeUrl: 'https://drive.google.com/drive/folders/1SfJjzSFz6LdsbG2jBFS8O64u4PtbpMuS?usp=sharing',
-  about: "Hi there! I am a Computer Engineering undergraduate at GIK Institute with hands-on experience across software, hardware, and AI domains. I have built and shipped full-stack web applications, worked with embedded systems and FPGA toolchains, and applied AI/ML techniques across real projects and research. As a 3× hackathon winner and active undergraduate researcher focusing on embedded systems security & reliability (leveraging RISC-V target architectures and formal binary analysis), I am comfortable moving between layers of the stack — from low-level firmware to production web backends — and eager to contribute in a high-impact technical environment.",
+  about: "Hi there! I'm a Computer Engineering undergraduate at GIKI, working across software, hardware, and AI. I've shipped full-stack web apps, built with embedded systems and hardware/software toolchains, and applied AI/ML in real projects and research. I'm a 3× hackathon winner and undergraduate researcher in embedded systems security & reliability, using advanced binary code analysis — comfortable moving from low-level firmware to production backends, and looking to bring that range to a high-impact technical role.",
 };
 
 
@@ -74,9 +74,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Architected programming modules for RC Cars, Line Following Robots, and Obstacle Avoidance systems using Arduino & Embedded C.',
       'Organized and led an intensive 3-day hands-on robotics programming workshop for 25+ students.'
     ],
-    tags: ['Embedded C', 'Arduino', 'Robotics', 'Microcontrollers', 'PID Control'],
-    proofImage: '/honors/team-techno-ideathon-head.png',
-    proofCaption: 'Event Head Recognition Certificate Presentation @ Team Techno Ideathon Workshop'
+    tags: ['Embedded C', 'Arduino', 'Robotics', 'Microcontrollers', 'PID Control']
   },
   {
     id: 'acm-executive',
@@ -102,9 +100,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Configured CRM pipelines (Odoo, Kit, Notion) and integrated AI-assisted communication workflows for partner engagement.',
       'Drove digital organization, social media strategies, and business development operations.'
     ],
-    tags: ['CRM Setting (Odoo/Notion)', 'AI Workflows', 'Business Development', 'Communication'],
-    proofImage: '/honors/misaali-uqaabi-bsg.jpg',
-    proofCaption: 'Misaali Uqaabi Leadership Excellence Award - BSG & Dalda Foundation Trust'
+    tags: ['CRM Setting (Odoo/Notion)', 'AI Workflows', 'Business Development', 'Communication']
   },
   {
     id: 'youth-impact-ambassador',
@@ -144,9 +140,7 @@ export const PROJECTS: Project[] = [
     award: '1st Place Winner @ Hackathon',
     githubUrl: '#',
     liveUrl: '#',
-    featured: true,
-    proofImage: '/honors/ai-quantum-leap-2025.png',
-    proofCaption: '1st Place Certificates & Award Handover Photo @ GDGoC GIKI AI Quantum Leap 2025'
+    featured: true
   },
   {
     id: 'quicklearn',
@@ -254,30 +248,22 @@ export const AWARDS: Award[] = [
   {
     title: '3× Hackathon Winner',
     subtitle: '1st Place Quantum-AI Portfolio Tool, Best UI/UX QuickLearn, 3rd Place Kirayadar',
-    highlight: true,
-    proofImage: '/honors/ai-quantum-leap-2025.png',
-    proofCaption: '1st Place & Tri Meca Winner Certificates + Stage Award Presentation @ GDGoC GIKI AI Quantum Leap 2025'
+    highlight: true
   },
   {
     title: 'Intellectual Excellence Certificate',
     subtitle: 'Ghulam Ishaq Khan Institute (GIKI)',
-    highlight: true,
-    proofImage: '/honors/wilayat-coders-award.jpg',
-    proofCaption: 'Stage Award Presentation with GIKI Leadership & Faculty'
+    highlight: true
   },
   {
     title: 'Misaali Uqaabi',
     subtitle: 'DFT x BSG Leadership Program Excellence Award',
-    highlight: false,
-    proofImage: '/honors/misaali-uqaabi-bsg.jpg',
-    proofCaption: 'Misaali Uqaabi Excellence Honor - BSG Leadership & Dalda Foundation Trust'
+    highlight: false
   },
   {
     title: 'Workshop Lead & Event Head Recognition',
     subtitle: 'SoftCom \'26 Technical Operations & Techno Robotics Workshop',
-    highlight: false,
-    proofImage: '/honors/team-techno-ideathon-head.png',
-    proofCaption: 'Event Head & Workshop Lead Recognition Certificate Presentation @ Team Techno Ideathon'
+    highlight: false
   },
   {
     title: 'DFT Scholarship Holder',
@@ -301,9 +287,7 @@ export const CERTIFICATIONS: Certification[] = [
     skills: ['Active Learning', 'Communication and soft skill', '+12 skills'],
     description: 'Recognized, Misaali Uqaabi, my capability in learning and participating in activities during the three-month Youth Leadership Development Program, I actively engaged.',
     category: 'Leadership & Soft Skills',
-    highlight: true,
-    proofImage: '/honors/misaali-uqaabi-bsg.jpg',
-    proofCaption: 'Misaali Uqaabi Official Honor Banner - Dalda Foundation Trust & BSG Leadership'
+    highlight: true
   },
   {
     id: 'cert-2',
@@ -313,9 +297,7 @@ export const CERTIFICATIONS: Certification[] = [
     skills: ['Self-confidence', 'Self Learning', '+5 skills'],
     description: 'During the three-month Youth Leadership Development Program Certificate, I actively engaged in learning activities grounded in the Quran and Sunnah.',
     category: 'Leadership & Soft Skills',
-    highlight: true,
-    proofImage: '/honors/misaali-uqaabi-bsg.jpg',
-    proofCaption: 'Misaali Uqaabi Official Honor Banner - Dalda Foundation Trust & BSG Leadership'
+    highlight: true
   },
   {
     id: 'cert-3',
@@ -325,9 +307,7 @@ export const CERTIFICATIONS: Certification[] = [
     date: 'Issued Oct 2024',
     skills: ['Interpersonal Skills', 'Communication', '+2 skills'],
     description: 'Gained hands-on experience on the usage of AR/VR gadgets and attended sessions for various professionals.',
-    category: 'Technical & Workshops',
-    proofImage: '/honors/arvr-workshop-giki.jpg',
-    proofCaption: 'AR/VR and Digital Twin Workshop Certificate Handover Ceremony @ GIKI'
+    category: 'Technical & Workshops'
   },
   {
     id: 'cert-4',
@@ -338,9 +318,7 @@ export const CERTIFICATIONS: Certification[] = [
     skills: ['Team Collaboration', 'Teamwork', '+1 skill'],
     description: 'Awarded a certificate of achievement to our team, Tri Meca, proudly presenting our project and winning Best UX/UI Design.',
     category: 'Hackathons & Competitions',
-    highlight: true,
-    proofImage: '/honors/ai-quantum-leap-2025.png',
-    proofCaption: 'Certificates of Achievement & Participation @ GDGoC GIKI AI Quantum Leap 2025'
+    highlight: true
   },
   {
     id: 'cert-5',
@@ -351,9 +329,7 @@ export const CERTIFICATIONS: Certification[] = [
     skills: ['Leadership', 'Organization Skills', '+2 skills'],
     description: 'GIK Institute recognized my participation in Intellectual Excellence 2023-24 and co-curricular activities during my academic journey. Received recognition certificate by Pro-Rector.',
     category: 'Leadership & Soft Skills',
-    highlight: true,
-    proofImage: '/honors/wilayat-coders-award.jpg',
-    proofCaption: 'Wilayat Coders Team Award Presentation with GIKI Pro-Rector & Faculty'
+    highlight: true
   },
   {
     id: 'cert-6',
@@ -586,7 +562,7 @@ export const STATS_LABELS: StatLabel[] = [
   {
     label: 'Certificates',
     value: '25+',
-    targetId: 'certificates',
+    targetId: 'certifications',
     description: 'Google, DeepLearning.AI, GIKI & Institute Credentials',
     iconName: 'Award'
   },
@@ -677,14 +653,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const FEATURED_PROOFS = [
   {
     id: 'proof-1',
-    title: 'Team Techno Event Head Recognition',
-    subtitle: 'Team Techno Ideathon Workshop Lead & Event Head Certificate Presentation',
-    image: '/honors/team-techno-ideathon-head.png',
-    category: 'Leadership & Event Head',
-    date: '2025'
-  },
-  {
-    id: 'proof-2',
     title: 'Misaali Uqaabi Leadership Honor',
     subtitle: 'Misaali Uqaabi Excellence Honor Banner (BSG & Dalda Foundation Trust)',
     image: '/honors/misaali-uqaabi-bsg.jpg',
@@ -692,7 +660,7 @@ export const FEATURED_PROOFS = [
     date: '2025'
   },
   {
-    id: 'proof-3',
+    id: 'proof-2',
     title: 'AI Quantum Leap 2025 Hackathon',
     subtitle: 'GDGoC GIKI AI Quantum Leap 1st Place & Participation Certificates + Stage Award',
     image: '/honors/ai-quantum-leap-2025.png',
@@ -700,11 +668,19 @@ export const FEATURED_PROOFS = [
     date: '2025'
   },
   {
+    id: 'proof-3',
+    title: 'Team Techno Event Head Recognition',
+    subtitle: 'Team Techno Workshop Lead & Event Head Certificate Presentation',
+    image: '/honors/team-techno-ideathon-head.png',
+    category: 'Leadership & Event Head',
+    date: '2025'
+  },
+  {
     id: 'proof-4',
     title: 'AR/VR & Digital Twin Workshop',
     subtitle: 'AR/VR & Digital Twin Workshop Certificate @ GIKI',
     image: '/honors/arvr-workshop-giki.jpg',
-    category: 'Technical Workshop',
+    category: 'Workshop Certificate',
     date: '2024'
   },
   {
@@ -712,7 +688,7 @@ export const FEATURED_PROOFS = [
     title: 'Wilayat Coders Hackathon Award',
     subtitle: 'Wilayat Coders Team Award Presentation with GIKI Leadership',
     image: '/honors/wilayat-coders-award.jpg',
-    category: 'Hackathon & Team Competition',
+    category: 'Hackathon Award',
     date: '2024 - 2025'
   }
 ];

@@ -114,25 +114,6 @@ export default function Projects() {
                 <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
                   {project.description}
                 </p>
-
-                {/* Visual Proof Trigger if present */}
-                {project.proofImage && (
-                  <div className="pt-2">
-                    <button
-                      onClick={() =>
-                        setActiveProof({
-                          image: project.proofImage!,
-                          title: project.title,
-                          caption: project.proofCaption,
-                        })
-                      }
-                      className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500 hover:text-black transition-all"
-                    >
-                      <Camera className="w-3.5 h-3.5" />
-                      <span>View Hackathon Award Proof</span>
-                    </button>
-                  </div>
-                )}
               </div>
 
               {/* Tech Stack Pills */}

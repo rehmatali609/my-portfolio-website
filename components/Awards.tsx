@@ -48,52 +48,14 @@ export default function Awards() {
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div className="space-y-1 flex-1">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <h3 className="font-bold text-base text-neutral-900 dark:text-neutral-100">
-                      {award.title}
-                    </h3>
-                    {award.proofImage && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono tracking-wide uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                        Verified Proof
-                      </span>
-                    )}
-                  </div>
+                  <h3 className="font-bold text-base text-neutral-900 dark:text-neutral-100">
+                    {award.title}
+                  </h3>
                   <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-mono">
                     {award.subtitle}
                   </p>
                 </div>
               </div>
-
-              {award.proofImage && (
-                <div className="mt-4 pt-3 border-t border-neutral-200/60 dark:border-neutral-800/60 flex items-center justify-between">
-                  <button
-                    onClick={() =>
-                      setActiveProof({
-                        image: award.proofImage!,
-                        title: award.title,
-                        caption: award.proofCaption,
-                      })
-                    }
-                    className="group inline-flex items-center space-x-2 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors"
-                  >
-                    <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-amber-500/30 group-hover:scale-105 transition-transform shrink-0">
-                      <Image
-                        src={award.proofImage}
-                        alt={award.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <span className="flex items-center space-x-1">
-                      <Camera className="w-3.5 h-3.5" />
-                      <span>View Ceremony & Award Proof</span>
-                    </span>
-                  </button>
-                  <span className="text-[11px] text-neutral-400 dark:text-neutral-500 font-mono">
-                    Click to view
-                  </span>
-                </div>
-              )}
             </motion.div>
           ))}
         </div>

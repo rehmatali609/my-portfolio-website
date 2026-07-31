@@ -85,7 +85,7 @@ export default function Certificates() {
                 rel="noopener noreferrer"
                 className="flex items-center space-x-3 text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 hover:text-amber-500 transition-colors"
               >
-                <h2>Licenses, Certifications & Photographic Evidence</h2>
+                <h2>Licenses, Certifications & Visuals</h2>
                 <ExternalLink className="w-6 h-6 text-amber-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </a>
             </div>
@@ -234,27 +234,6 @@ export default function Certificates() {
                     <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
                       {cert.description}
                     </p>
-                  )}
-
-                  {/* Photo Proof Trigger Button if available */}
-                  {cert.proofImage && (
-                    <div className="pt-1">
-                      <button
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setActiveProof({
-                            image: cert.proofImage!,
-                            title: cert.title,
-                            caption: cert.proofCaption,
-                          });
-                        }}
-                        className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors"
-                      >
-                        <Camera className="w-3.5 h-3.5" />
-                        <span>View Photo Proof</span>
-                      </button>
-                    </div>
                   )}
                 </div>
 
