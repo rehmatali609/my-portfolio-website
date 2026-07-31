@@ -207,7 +207,7 @@ export const PROJECTS: Project[] = [
 export const RESEARCH: ResearchProject = {
   title: 'Embedded Systems Security & Reliability via Advanced Formal Binary Code Analysis',
   collaborators: 'ARES Group, GIKI × NESCOM',
-  overview: 'Dual-phase research focused on embedded systems security vulnerabilities and formal reliability correctness, using RISC-V as the primary evaluation target architecture.',
+  overview: 'Dual-phase research focused on embedded systems security vulnerabilities and formal reliability correctness, using advanced binary code analysis.',
   phases: [
     {
       phase: 'Phase 1: Empirical Tool & Vulnerability Evaluation',
@@ -215,7 +215,7 @@ export const RESEARCH: ResearchProject = {
     },
     {
       phase: 'Phase 2: Formal Verification & Reliability Validation',
-      details: 'Applying abstract interpretation methods and SMT-based translation validation to prove semantic equivalence and safety invariants in RISC-V firmware target architectures.'
+      details: 'Applying abstract interpretation methods and SMT-based translation validation to prove semantic equivalence and safety invariants in embedded systems.'
     }
   ],
   tags: ['Embedded Security', 'Systems Reliability', 'Binary Analysis', 'Formal Verification', 'RISC-V Architecture', 'SMT Solvers']
@@ -653,6 +653,14 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const FEATURED_PROOFS = [
   {
     id: 'proof-1',
+    title: 'Team Techno Event Head Recognition',
+    subtitle: 'Team Techno Workshop Lead & Event Head Certificate Presentation',
+    image: '/honors/team-techno-ideathon-head.png',
+    category: 'Leadership & Event Head',
+    date: '2025'
+  },
+  {
+    id: 'proof-2',
     title: 'Misaali Uqaabi Leadership Honor',
     subtitle: 'Misaali Uqaabi Excellence Honor Banner (BSG & Dalda Foundation Trust)',
     image: '/honors/misaali-uqaabi-bsg.jpg',
@@ -660,19 +668,11 @@ export const FEATURED_PROOFS = [
     date: '2025'
   },
   {
-    id: 'proof-2',
+    id: 'proof-3',
     title: 'AI Quantum Leap 2025 Hackathon',
     subtitle: 'GDGoC GIKI AI Quantum Leap 1st Place & Participation Certificates + Stage Award',
     image: '/honors/ai-quantum-leap-2025.png',
     category: 'Hackathon Award',
-    date: '2025'
-  },
-  {
-    id: 'proof-3',
-    title: 'Team Techno Event Head Recognition',
-    subtitle: 'Team Techno Workshop Lead & Event Head Certificate Presentation',
-    image: '/honors/team-techno-ideathon-head.png',
-    category: 'Leadership & Event Head',
     date: '2025'
   },
   {
