@@ -3,7 +3,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
 export const metadata: Metadata = {
-  title: 'Rehmat Ali | Computer Engineer & AI Researcher',
+  title: 'Rehmat Ali | Computer Engineering Undergrade',
   description:
     'Personal portfolio of Rehmat Ali, Computer Engineering Undergraduate at GIKI. Specializing in RISC-V binary code analysis, low-level firmware, AI/ML, and full-stack software development.',
   keywords: [
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Rehmat Ali' }],
   openGraph: {
-    title: 'Rehmat Ali | Computer Engineering Undergraduate @ GIKI',
+    title: 'Rehmat Ali | Computer Engineering Undergrade',
     description:
       'Building across software, embedded systems & AI. 3x Hackathon Winner and Undergraduate Researcher.',
     type: 'website',
