@@ -37,16 +37,17 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'octane-motors-ai-intern',
     role: 'AI Integration Intern',
-    organization: 'Octane Motors Enterprises (Pvt) Ltd',
-    period: 'Jul 2026 – Present',
+    organization: 'Octane Motors',
+    period: 'Jul 2026 – Aug 2026',
     supervisors: 'Mr. Gohar Aman (CEO & Founder)',
-    description: 'Engaged in R&D (AI & Automotive) department integrating cutting-edge artificial intelligence solutions into automotive systems.',
+    location: 'Skardu, Pakistan',
+    description: 'Built AI and digital solutions for automotive operations, including workshop management, web presence, and future automation initiatives.',
     bullets: [
-      'Integrating cutting-edge AI models and machine learning pipelines into smart automotive systems and vehicle operations.',
-      'Developing AI-driven modules for predictive vehicle maintenance, intelligent diagnostics, and telemetry data analytics.',
-      'Architecting automation workflows and embedded AI applications under the R&D Automotive division.'
+      'Developed an AI-powered Workshop Management System to digitize customer and vehicle records, job cards, invoicing, and service workflows.',
+      'Developed the Octane Motors corporate website using modern web technologies and responsive UI practices.',
+      'Researched AI applications in automotive operations and upcoming projects, identifying opportunities for automation and digital transformation.'
     ],
-    tags: ['AI Integration', 'Automotive Systems', 'Predictive Maintenance', 'Data Analytics', 'Smart Vehicle Automation']
+    tags: ['AI Integration', 'Workshop Management', 'Web Development', 'Automotive AI', 'Digital Transformation']
   },
   {
     id: 'ares-researcher',
