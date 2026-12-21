@@ -37,139 +37,177 @@ export const RELEVANT_COURSES = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: 'octane-motors-ai-intern',
-    role: 'AI Integration Intern',
-    organization: 'Octane Motors',
-    period: 'Jul 2026 – Aug 2026',
-    supervisors: 'Mr. Gohar Aman (CEO & Founder)',
-    location: 'Skardu, Pakistan',
-    description: 'Built AI and digital solutions for automotive operations, including workshop management, web presence, and future automation initiatives.',
-    bullets: [
-      'Developed an AI-powered Workshop Management System to digitize customer and vehicle records, job cards, invoicing, and service workflows.',
-      'Developed the Octane Motors corporate website using modern web technologies and responsive UI practices.',
-      'Researched AI applications in automotive operations and upcoming projects, identifying opportunities for automation and digital transformation.'
-    ],
-    tags: ['AI Integration', 'Workshop Management', 'Web Development', 'Automotive AI', 'Digital Transformation']
-  },
-  {
     id: 'ares-researcher',
     role: 'Undergraduate Researcher',
-    organization: 'ARES Research Group, GIKI',
+    organization: 'ARES Research Group, GIK Institute × NESCOM',
     period: 'Mar 2026 – Present',
-    supervisors: 'Dr. Muhammad Irfan & Dr. Fahad Bin Muslim',
-    description: 'Contributing to research focused primarily on embedded systems security and reliability through formal binary code analysis.',
+    start: '2026-03',
+    supervisors: 'Dr. Muhammad Irfan and Dr. Fahad Bin Muslim',
+    description: 'Research on binary code analysis for embedded systems security and reliability.',
     bullets: [
-      'Researching formal methods and binary code analysis techniques to enhance embedded systems security & reliability.',
-      'Evaluating reverse-engineering and binary analysis tooling (OOAnalyzer, Ramblr) on compiled C++ codebases.',
-      'Applying abstract interpretation and formal verification techniques to RISC-V firmware target architectures.',
-      'Developing SMT-based translation validation workflows for verified firmware compilation.'
+      'Evaluating binary analysis and reverse-engineering tools (OOAnalyzer, Ramblr) on compiled C++ code.',
+      'Applying abstract interpretation and SMT-based translation validation to RISC-V firmware. Details in the Research section.',
     ],
-    tags: ['Embedded Security', 'Systems Reliability', 'Binary Analysis', 'Formal Verification', 'RISC-V', 'SMT Solvers']
+    tags: ['Binary Analysis', 'Formal Verification', 'RISC-V', 'SMT Solvers'],
   },
   {
     id: 'techno-director',
     role: 'Director Programming',
-    organization: 'Team Techno GIKI',
+    organization: 'Team Techno, GIK Institute',
     period: '2023 – Present',
-    supervisors: undefined,
-    description: 'Lead embedded systems programming and robotics control algorithms for institute competitions.',
+    start: '2023-01',
+    description: 'Leads embedded programming for the institute robotics team.',
     bullets: [
-      'Architected programming modules for RC Cars, Line Following Robots, and Obstacle Avoidance systems using Arduino & Embedded C.',
-      'Organized and led an intensive 3-day hands-on robotics programming workshop for 25+ students.'
+      'Wrote control firmware for RC cars, line-following and obstacle-avoidance robots in Arduino and Embedded C.',
+      'Led a 3-day hands-on robotics programming workshop for 25+ students.',
     ],
-    tags: ['Embedded C', 'Arduino', 'Robotics', 'Microcontrollers', 'PID Control']
+    tags: ['Embedded C', 'Arduino', 'Robotics', 'PID Control'],
   },
   {
     id: 'acm-executive',
     role: 'Executive Council Member',
-    organization: 'ACM GIKI Chapter',
+    organization: 'ACM Student Chapter, GIK Institute',
     period: '2023 – Present',
-    supervisors: undefined,
-    description: 'Drive technical workshops and flagship competitive programming events on campus.',
+    start: '2023-01',
+    description: 'Runs technical workshops and competitive programming events.',
     bullets: [
-      'Managed end-to-end technical operations for SoftCom \'26 hosting 30+ competing teams.',
-      'Designed curriculum and led interactive C++ algorithm workshops and hackathons.'
+      "Managed technical operations for SoftCom '26, with 30+ competing teams.",
+      'Designed and taught C++ algorithm workshops.',
     ],
-    tags: ['C++', 'Competitive Programming', 'Event Management', 'SoftCom \'26']
+    tags: ['C++', 'Competitive Programming', 'Event Management'],
+  },
+  {
+    id: 'preply-tutor',
+    role: 'Mathematics Tutor',
+    organization: 'Preply',
+    period: 'May 2026 – Present',
+    start: '2026-05',
+    location: 'Remote, part-time',
+    pinLast: true,
+    description: 'Online mathematics tutoring.',
+    bullets: [
+      'Tutored 100+ students in calculus, discrete mathematics and analytical skills.',
+      'Tailors lessons to connect mathematical theory with engineering applications.',
+    ],
+    tags: ['Calculus', 'Discrete Mathematics', 'Mentoring'],
+  },
+  {
+    id: 'octane-motors-ai-intern',
+    role: 'AI Integration Intern',
+    organization: 'Octane Motors',
+    period: 'Jul 2026 – Aug 2026',
+    start: '2026-07',
+    end: '2026-08',
+    location: 'Skardu, Pakistan',
+    supervisors: 'Mr. Gohar Aman (CEO and Founder)',
+    description: 'AI and digital tools for automotive workshop operations.',
+    bullets: [
+      'Developed an AI-powered workshop management system covering customer and vehicle records, job cards, invoicing and service workflows.',
+      "Built the company's corporate website.",
+      'Identified automation opportunities in automotive operations for upcoming projects.',
+    ],
+    tags: ['AI Integration', 'Web Development', 'Automotive'],
+  },
+  {
+    id: 'youth-impact-ambassador',
+    role: 'Campus Ambassador',
+    organization: 'Youth Impact',
+    period: 'Apr 2026 – Jun 2026',
+    start: '2026-04',
+    end: '2026-06',
+    location: 'Remote, part-time',
+    description: 'Markhor 2026 Youth Leadership Conference and Fellowship Program.',
+    bullets: [
+      'Represented Youth Impact at GIKI for the Markhor 2026 conference and fellowship.',
+      'Led campus outreach, awareness campaigns and student engagement.',
+    ],
+    tags: ['Leadership', 'Outreach'],
   },
   {
     id: 'bsg-coordinator',
     role: 'Coordinator, Social Media and Business Development',
     organization: 'BSG Leadership',
     period: 'Nov 2025 – Dec 2025',
-    supervisors: undefined,
+    start: '2025-11',
+    end: '2025-12',
     description: 'Set up CRM tooling and digital workflows for the BSG leadership programme.',
     bullets: [
-      'Configured CRM pipelines (Odoo, Kit, Notion) and integrated AI-assisted communication workflows for partner engagement.',
-      'Drove digital organization, social media strategies, and business development operations.'
+      'Configured CRM pipelines in Odoo, Kit and Notion with AI-assisted communication workflows.',
+      'Ran social media and business development operations.',
     ],
-    tags: ['CRM Setting (Odoo/Notion)', 'AI Workflows', 'Business Development', 'Communication']
+    tags: ['CRM', 'Business Development', 'Communication'],
   },
-  {
-    id: 'youth-impact-ambassador',
-    role: 'Campus Ambassador',
-    organization: 'Youth Impact · Part-time',
-    period: 'Apr 2026 – Jun 2026 · 3 mos',
-    location: 'Pakistan · Remote',
-    description: 'Markhor 2026 Youth Leadership Conference & Fellowship Program. Selected as Campus Ambassador for Markhor Conference 2026, leading campus outreach, awareness campaigns, and student engagement initiatives at GIKI.',
-    bullets: [
-      'Represented Youth Impact at GIKI for the Markhor 2026 Youth Leadership Conference & Fellowship Program.',
-      'Led campus outreach, awareness campaigns, and student engagement initiatives.'
-    ],
-    tags: ['Leadership', 'Outreach', 'Student Engagement', 'Event Management']
-  },
-  {
-    id: 'preply-tutor',
-    role: 'Mathematics Tutor',
-    organization: 'Preply · Part-time',
-    period: 'May 2026 – Present · 3 mos',
-    location: 'Pakistan · Remote',
-    description: 'Empowering students to master mathematics through logical problem-solving and analytical thinking. Successfully tutored over 100 students, utilizing engineering background to simplify complex equations and connect mathematical theories to real-world applications.',
-    bullets: [
-      'Tutored 100+ students in Mathematics, Calculus, Discrete Mathematics, and Analytical Skills.',
-      'Designed personalized, adaptable instruction connecting mathematical theories to real-world engineering applications.'
-    ],
-    tags: ['Discrete Mathematics', 'Calculus', 'Analytical Skills', 'Mentoring', 'Tutoring']
-  }
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: 'adaptive-delivery-drone',
-    title: 'AI-Based Adaptive Control of Autonomous Delivery Drones',
-    tagline: 'Final-year project: payload-aware flight control, obstacle detection and navigation',
-    status: 'In progress',
-    team: 'Four-member team · Supervisor Dr. Husn-ul-Maab · GIKI',
-    description:
-      'An autonomous hexacopter designed to keep stable flight as its payload changes while detecting obstacles and planning safe paths. My part covers the embedded flight-control architecture (Pixhawk with an NVIDIA Jetson companion computer), PX4–ROS 2 integration over uXRCE-DDS, and a model reference adaptive controller (MRAC) to be compared against the baseline PID.',
-    tags: ['PX4', 'ROS 2', 'Pixhawk', 'Jetson Orin Nano', 'Adaptive Control (MRAC)'],
-    image: '/projects/drone-mrac-diagram.png',
-    imageAlt: 'Model reference adaptive control loop: reference model, controller, hexacopter and adaptation law',
-    imageTheme: 'light',
-    featured: true,
-  },
-  {
     id: 'silicon-research-copilot',
     title: 'Silicon Research Copilot',
-    tagline: 'RAG research assistant for RISC-V, EDA and accelerator papers',
+    tagline: 'Citation-grounded research assistant for RISC-V, EDA and accelerator literature',
+    status: 'Completed',
+    period: '2026',
+    team: 'With Sajjad Akbar Khan · DS462 Generative AI with LLMs, GIKI',
+    problem:
+      'General-purpose language models answer hardware research questions confidently but without sources, which makes their answers hard to trust or check.',
     description:
-      'Answers technical questions from a corpus of hardware research papers and cites the paper, section and page behind each answer. Built with from-scratch Transformers, hybrid retrieval and LoRA fine-tuning.',
-    tags: ['PyTorch', 'RAG', 'FAISS', 'LoRA', 'Hugging Face'],
-    githubUrl: 'https://github.com/rehmatali609/silicon-research-copilot',
+      'A retrieval-augmented assistant that answers from 16 research papers and cites the paper, section and page behind every claim, or says the evidence is insufficient.',
+    implementation: [
+      'Encoder-only, decoder-only and encoder–decoder Transformers written from scratch in PyTorch.',
+      'PDF ingestion into 1,389 section- and page-aware chunks; FAISS + BM25 hybrid retrieval with an evidence threshold.',
+      'Qwen2.5-0.5B-Instruct for generation, with a LoRA adapter fine-tuned on cited answers.',
+      'Citation validation and claim-level verification, plus a 43-question evaluation benchmark.',
+    ],
+    results:
+      'Retrieval raised key-fact recall from 0.15 (model alone) to 0.45, and every citation it produced pointed to a retrieved passage. The LoRA variant became over-cautious and refused 57% of answerable questions; this is documented as a failure case.',
+    tags: ['PyTorch', 'Transformers', 'RAG', 'FAISS', 'BM25', 'LoRA', 'Hugging Face'],
+    githubUrl: 'https://github.com/rehmatali609/Silicon-Research-Copilot',
     image: '/projects/silicon-copilot-architecture.png',
     imageAlt: 'Silicon Research Copilot pipeline: PDF ingestion, chunking, hybrid retrieval, language model and citation validation',
     imageTheme: 'light',
     featured: true,
   },
   {
-    id: 'robot-shop-eks',
-    title: 'Robot Shop on AWS EKS',
-    tagline: 'Microservices e-commerce deployment on Kubernetes',
+    id: 'adaptive-delivery-drone',
+    title: 'AI-Based Adaptive Control of Autonomous Delivery Drones',
+    tagline: 'Final-year project: payload-aware autonomous hexacopter',
+    status: 'In progress',
+    statusNote: 'Simulation complete; hardware build and real-world comparison ongoing',
+    team: 'Four-member team · Supervisor Dr. Husn-ul-Maab · Co-supervisors Dr. Fahad Bin Muslim and Dr. M. Irfan',
+    problem:
+      "Changing payloads shift a multirotor's centre of gravity and inertia, which fixed-gain PID control handles poorly, while delivery flights also need to detect and avoid obstacles.",
     description:
-      "Deployed Stan's Robot Shop, an open-source polyglot microservices store, to Amazon EKS with Helm, ALB ingress through the AWS Load Balancer Controller, IAM OIDC service accounts and EBS-backed storage.",
-    tags: ['AWS EKS', 'Kubernetes', 'Helm', 'eksctl', 'Docker'],
+      'A hexacopter that keeps stable flight as its payload changes, detects obstacles and plans safe local paths. My part is the embedded flight-control architecture and the adaptive controller.',
+    implementation: [
+      'Pixhawk flight controller running PX4, with an NVIDIA Jetson companion computer for perception and planning.',
+      'PX4–ROS 2 integration over the uXRCE-DDS bridge for state, sensor data and trajectory setpoints.',
+      'Depth camera / LiDAR obstacle detection and local path planning by teammates.',
+      'Model reference adaptive control (MRAC), evaluated against a baseline PID controller.',
+    ],
+    tags: ['PX4', 'ROS 2', 'Pixhawk', 'NVIDIA Jetson', 'MRAC', 'Embedded Systems'],
+    image: '/projects/drone-mrac-diagram.png',
+    imageAlt: 'Model reference adaptive control loop: reference model, controller, hexacopter and adaptation law',
+    imageTheme: 'light',
+    featured: true,
+  },
+  {
+    id: 'robot-shop-eks',
+    title: 'E-Commerce Application on AWS EKS',
+    tagline: "Kubernetes deployment of Stan's Robot Shop microservices",
+    status: 'Completed',
+    problem:
+      'A polyglot microservices store needs orchestration, public ingress and persistent storage to run reliably on managed cloud infrastructure.',
+    description:
+      "Deployed Stan's Robot Shop, an open-source microservices e-commerce app, to Amazon EKS and documented the setup as a step-by-step runbook.",
+    implementation: [
+      'EKS cluster provisioned with eksctl; IAM OIDC provider for Kubernetes service accounts.',
+      'AWS Load Balancer Controller exposing the web tier through an Application Load Balancer.',
+      'EBS CSI driver providing persistent volumes for the Redis StatefulSet.',
+      'Containerized services (Node.js, Java, Python, Go, PHP) with MongoDB, MySQL, Redis and RabbitMQ, deployed with Helm.',
+    ],
+    tags: ['AWS', 'Amazon EKS', 'Kubernetes', 'Helm', 'Docker', 'eksctl'],
     githubUrl: 'https://github.com/rehmatali609/E-Commerce-Application-Using-AWS-EKS',
-    image: '/projects/robot-shop-eks.svg',
+    image: '/projects/robot-shop-eks-light.svg',
+    imageDark: '/projects/robot-shop-eks.svg',
     imageAlt: 'Deployment diagram: users reach an Application Load Balancer, the web service and seven microservices with their data stores inside an EKS cluster',
     featured: true,
   },
@@ -177,39 +215,61 @@ export const PROJECTS: Project[] = [
     id: 'dsp-radar',
     title: 'DSP Radar Processing Framework',
     tagline: 'Adaptive clutter mitigation and CFAR target detection',
+    problem: 'Radar returns are dominated by clutter and noise, which hide weak targets.',
     description:
-      'MATLAB DSP suite implementing LFM pulse generation, Chebyshev-windowed matched filtering (41 dB sidelobe suppression), MTI + LMS clutter cancellation, and CA/OS/GO-CFAR detection.',
+      'A MATLAB signal-processing chain that takes a transmitted LFM pulse through to detected targets.',
+    implementation: [
+      'LFM pulse generation and matched filtering with a Chebyshev window (41 dB sidelobe suppression).',
+      'MTI filtering combined with LMS adaptive clutter cancellation.',
+      'CA-, OS- and GO-CFAR detectors for constant-false-alarm-rate target detection.',
+    ],
     tags: ['MATLAB', 'Signal Processing', 'LFM Waveforms', 'Adaptive Filtering', 'CFAR'],
+    image: '/projects/dsp-radar-light.svg',
+    imageDark: '/projects/dsp-radar.svg',
+    imageAlt: 'Radar processing chain: LFM pulse, matched filter, MTI and LMS clutter cancellation, CFAR detection',
     featured: true,
   },
   {
     id: 'quantum-ai',
     title: 'Quantum-AI Hybrid Model',
-    tagline: 'Superposition portfolio optimisation tool',
+    tagline: 'Portfolio optimisation with QUBO and market sentiment',
+    status: 'Hackathon prototype',
+    award: '1st place, AI Quantum Leap 2025',
+    problem:
+      'Choosing a portfolio is a combinatorial optimisation problem, and returns also depend on market sentiment that numeric data misses.',
     description:
-      'Combines QUBO quantum optimisation with NLP market-sentiment analysis for large-scale portfolio management, achieving a 50x processing speedup and 10% higher ROI across 10,000+ assets.',
-    tags: ['QUBO', 'NLP', 'Python', 'Quantum Simulation', 'Financial Engineering'],
-    award: '1st place, hackathon',
+      'A hackathon prototype that combines NLP sentiment analysis with a QUBO formulation of portfolio selection, solved by quantum simulation.',
+    implementation: [
+      'NLP sentiment scores derived from market text and combined with return and risk estimates.',
+      'Portfolio selection formulated as a QUBO problem.',
+      'QUBO solved with a quantum-simulation optimiser in Python.',
+    ],
+    tags: ['Python', 'QUBO', 'Quantum Simulation', 'NLP'],
+    image: '/projects/quantum-ai-light.svg',
+    imageDark: '/projects/quantum-ai.svg',
+    imageAlt: 'Pipeline: market text to sentiment scores, combined with return and risk into a QUBO model solved by quantum simulation',
     featured: true,
   },
   {
     id: 'quicklearn',
     title: 'QuickLearn',
     tagline: 'AI lecture summariser and practice generator',
-    description:
-      'Full-stack application that transcribes lecture audio and video into structured study guides, key-term lists and practice quizzes, with PDF/DOCX export.',
-    tags: ['React', 'TypeScript', 'Node.js', 'AssemblyAI', 'NLP'],
+    status: 'Hackathon prototype',
     award: 'Best UI/UX, hackathon',
-    featured: true,
+    description:
+      'Full-stack app that transcribes lecture audio and video into study guides, key-term lists and practice quizzes, with PDF/DOCX export.',
+    tags: ['React', 'TypeScript', 'Node.js', 'AssemblyAI', 'NLP'],
+    featured: false,
   },
   {
     id: 'kirayadar',
     title: 'Kirayadar',
     tagline: 'FinTech rental trust and transparency platform',
-    description:
-      'Built for the "Money Moves" hackathon to enforce ledger accountability and transparent dispute handling between landlords and tenants.',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'REST API'],
+    status: 'Hackathon prototype',
     award: '3rd place, Money Moves',
+    description:
+      'Built for the "Money Moves" hackathon to keep a shared ledger and handle disputes transparently between landlords and tenants.',
+    tags: ['React', 'Node.js', 'PostgreSQL', 'REST API'],
     featured: false,
   },
   {
@@ -217,8 +277,8 @@ export const PROJECTS: Project[] = [
     title: 'ColorChat',
     tagline: 'Real-time concurrent messaging platform',
     description:
-      'Grew from a multi-threaded TCP server with a custom length-prefixed JSON protocol into a full-stack platform with WebSockets, ORM persistence, read receipts and cross-machine deployment.',
-    tags: ['Flask', 'Socket.IO', 'SQLAlchemy', 'PostgreSQL'],
+      'Grew from a multi-threaded TCP server with a custom length-prefixed JSON protocol into a full-stack app with WebSockets, ORM persistence, read receipts and cross-machine deployment.',
+    tags: ['Python', 'Flask', 'Socket.IO', 'SQLAlchemy', 'PostgreSQL'],
     featured: false,
   },
   {
@@ -226,7 +286,7 @@ export const PROJECTS: Project[] = [
     title: 'GIKSphere',
     tagline: 'Campus social and moderation platform',
     description:
-      'Full-stack campus network with authenticated profiles, categorised discussion boards, direct messaging and an admin moderation panel, built on a 3NF database schema.',
+      'Campus network with authenticated profiles, discussion boards, direct messaging and an admin moderation panel, built on a 3NF database schema.',
     tags: ['Flask', 'PostgreSQL', 'JavaScript', 'DBMS'],
     featured: false,
   },
@@ -243,78 +303,152 @@ export const PROJECTS: Project[] = [
 
 export const RESEARCH: ResearchProject = {
   title: 'Binary Code Analysis for Enhanced Security and Reliability in Embedded Systems',
-  collaborators: 'ARES Group, GIKI × NESCOM',
-  overview: 'A two-phase study of embedded software security and reliability at the binary level: first evaluating how faithfully existing analysis tools recover program structure, then applying formal methods to RISC-V firmware.',
-  supervisors: 'Dr. Muhammad Irfan and Dr. Fahad Bin Muslim',
+  collaborators: 'ARES Research Group, GIK Institute × NESCOM',
+  status: 'Ongoing',
   period: 'Mar 2026 – present',
-  focus: ['Binary analysis', 'Abstract interpretation', 'Formal verification', 'RISC-V firmware', 'SMT-based translation validation'],
+  supervisors: 'Dr. Muhammad Irfan and Dr. Fahad Bin Muslim',
+  overview:
+    'Embedded firmware usually ships as compiled binaries, so security and correctness have to be checked at the binary level rather than in source code. This project studies how well that can be done today and applies formal methods to RISC-V firmware.',
+  areas: [
+    'Embedded systems security and reliability',
+    'Binary code analysis',
+    'Abstract interpretation',
+    'Formal verification',
+    'RISC-V firmware',
+  ],
+  objectives: [
+    'Measure how faithfully binary analysis and reverse-engineering tools recover program structure from compiled C++ code.',
+    'Identify security weaknesses that are visible at the binary level.',
+    'Apply abstract interpretation and formal verification to RISC-V firmware.',
+    'Develop SMT-based translation validation to check that compiled firmware preserves the semantics of its source.',
+  ],
   phases: [
     {
-      phase: 'Phase 1: Empirical Tool & Vulnerability Evaluation',
-      details: 'Comparative assessment of reverse-engineering and binary analysis frameworks (including OOAnalyzer and Ramblr) on compiled C++ codebases to measure recovery fidelity and identify security flaws.'
+      phase: 'Tool and vulnerability evaluation',
+      details:
+        'Comparative assessment of binary analysis frameworks, including OOAnalyzer and Ramblr, on compiled C++ codebases to measure recovery fidelity and identify security flaws.',
     },
     {
-      phase: 'Phase 2: Formal Verification & Reliability Validation',
-      details: 'Applying abstract interpretation methods and SMT-based translation validation to prove semantic equivalence and safety invariants in embedded systems.'
-    }
+      phase: 'Formal verification and reliability validation',
+      details:
+        'Abstract interpretation and SMT-based translation validation to establish semantic equivalence and safety invariants in embedded firmware.',
+    },
   ],
-  tags: ['Embedded Security', 'Systems Reliability', 'Binary Analysis', 'Formal Verification', 'RISC-V Architecture', 'SMT Solvers']
+  tools: ['OOAnalyzer', 'Ramblr', 'SMT solvers', 'RISC-V'],
+  tags: ['Embedded Security', 'Systems Reliability', 'Binary Analysis', 'Formal Verification', 'RISC-V', 'SMT Solvers'],
 };
 
+// level: 'hands-on' = used in a listed project, role or research; 'familiar' = coursework or introductory use.
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    category: 'Languages',
-    skills: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'TypeScript', 'PHP', 'RISC-V Assembly', 'Verilog HDL']
+    category: 'Digital Design & Hardware',
+    skills: [
+      { name: 'Verilog HDL', level: 'familiar' },
+      { name: 'FPGA (Vivado)', level: 'familiar' },
+      { name: 'Digital Logic Design', level: 'familiar' },
+      { name: 'Microprocessor Interfacing', level: 'familiar' },
+      { name: 'Multisim / Proteus', level: 'familiar' },
+    ],
   },
   {
-    category: 'Web & Software',
-    skills: ['React', 'Next.js', 'Node.js', 'Flask', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'REST APIs', 'WebSockets']
+    category: 'Embedded Systems & Robotics',
+    skills: [
+      { name: 'Embedded C / C++', level: 'hands-on' },
+      { name: 'Arduino & microcontrollers', level: 'hands-on' },
+      { name: 'RISC-V firmware & assembly', level: 'hands-on' },
+      { name: 'PX4 / Pixhawk', level: 'hands-on' },
+      { name: 'ROS 2', level: 'hands-on' },
+      { name: 'Keil uVision', level: 'familiar' },
+    ],
   },
   {
-    category: 'Hardware & EDA',
-    skills: ['Vivado (FPGA)', 'Arduino IDE', 'Keil uVision', 'Multisim / Proteus', 'SolidWorks']
+    category: 'AI & Machine Learning',
+    skills: [
+      { name: 'Python', level: 'hands-on' },
+      { name: 'PyTorch', level: 'hands-on' },
+      { name: 'LLMs & generative AI', level: 'hands-on' },
+      { name: 'RAG (FAISS, BM25)', level: 'hands-on' },
+      { name: 'LoRA fine-tuning', level: 'hands-on' },
+      { name: 'Hugging Face', level: 'hands-on' },
+      { name: 'NLP', level: 'hands-on' },
+      { name: 'NumPy', level: 'hands-on' },
+    ],
   },
   {
-    category: 'AI/ML & Data',
-    skills: ['MATLAB', 'NumPy', 'AssemblyAI', 'QUBO Optimization', 'NLP', 'PCA', 'Signal Processing']
+    category: 'Software Engineering',
+    skills: [
+      { name: 'C / C++', level: 'hands-on' },
+      { name: 'JavaScript / TypeScript', level: 'hands-on' },
+      { name: 'React / Next.js', level: 'hands-on' },
+      { name: 'Node.js / Flask', level: 'hands-on' },
+      { name: 'PostgreSQL / MySQL', level: 'hands-on' },
+      { name: 'Git / GitHub', level: 'hands-on' },
+      { name: 'Java', level: 'familiar' },
+      { name: 'PHP', level: 'familiar' },
+      { name: 'Data structures & algorithms', level: 'familiar' },
+      { name: 'Object-oriented programming', level: 'familiar' },
+    ],
   },
   {
-    category: 'Tools & Workflow',
-    skills: ['Git / GitHub', 'VS Code', 'Figma', 'Linux (Bash)', 'Overleaf (LaTeX)']
-  }
+    category: 'Cloud & DevOps',
+    skills: [
+      { name: 'AWS', level: 'hands-on' },
+      { name: 'Amazon EKS', level: 'hands-on' },
+      { name: 'Kubernetes & Helm', level: 'hands-on' },
+      { name: 'Docker', level: 'hands-on' },
+      { name: 'Linux / Bash', level: 'hands-on' },
+    ],
+  },
+  {
+    category: 'Research & Engineering Tools',
+    skills: [
+      { name: 'MATLAB', level: 'hands-on' },
+      { name: 'Digital signal processing', level: 'hands-on' },
+      { name: 'Binary analysis (OOAnalyzer, Ramblr)', level: 'hands-on' },
+      { name: 'Formal verification & SMT solvers', level: 'hands-on' },
+      { name: 'LaTeX (Overleaf)', level: 'hands-on' },
+      { name: 'Figma', level: 'familiar' },
+      { name: 'SolidWorks', level: 'familiar' },
+    ],
+  },
 ];
 
 export const AWARDS: Award[] = [
   {
-    title: '3× Hackathon Winner',
-    subtitle: '1st Place Quantum-AI Portfolio Tool, Best UI/UX QuickLearn, 3rd Place Kirayadar',
-    highlight: true
+    title: '1st place, AI Quantum Leap 2025',
+    subtitle: 'GDGoC GIKI hackathon · Quantum-AI Hybrid Model',
+    group: 'competition',
   },
   {
-    title: 'Intellectual Excellence Certificate',
-    subtitle: 'Ghulam Ishaq Khan Institute (GIKI)',
-    highlight: true
+    title: 'Best UI/UX award',
+    subtitle: 'Hackathon · QuickLearn',
+    group: 'competition',
+  },
+  {
+    title: '3rd place, Money Moves hackathon',
+    subtitle: 'Kirayadar',
+    group: 'competition',
+  },
+  {
+    title: 'Event Head, Techno Robotics Workshop',
+    subtitle: 'Team Techno · 3-day hands-on workshop · Nov 2025',
+    group: 'leadership',
+  },
+  {
+    title: "Technical operations, SoftCom '26",
+    subtitle: 'ACM GIKI Chapter · 30+ competing teams',
+    group: 'leadership',
   },
   {
     title: 'Misaali Uqaabi',
-    subtitle: 'DFT x BSG Leadership Program Excellence Award',
-    highlight: false
+    subtitle: 'BSG × Dalda Foundation Trust Youth Leadership Program · Dec 2025',
+    group: 'leadership',
   },
   {
-    title: 'Workshop Lead & Event Head Recognition',
-    subtitle: 'SoftCom \'26 Technical Operations & Techno Robotics Workshop',
-    highlight: false
+    title: 'Volunteer of the Year',
+    subtitle: 'ACM GIKI Chapter · Sep 2023',
+    group: 'leadership',
   },
-  {
-    title: 'DFT Scholarship Holder',
-    subtitle: 'Merit-Based Academic Scholarship',
-    highlight: false
-  },
-  {
-    title: 'Fauji Foundation Scholarship',
-    subtitle: 'Merit-Based Academic Scholarship',
-    highlight: false
-  }
 ];
 
 export const CERTIFICATIONS: Certification[] = [
@@ -738,12 +872,32 @@ export const EDUCATION = [
   {
     degree: 'B.S. Computer Engineering',
     institution: 'Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI)',
-    period: '2023 – present',
+    period: '2023 – 2027',
+    expected: 'Expected graduation 2027',
   },
 ];
 
 export const SCHOLARSHIPS = [
-  { title: 'DFT Scholarship', detail: 'Merit-based academic scholarship' },
-  { title: 'Fauji Foundation Scholarship', detail: 'Merit-based academic scholarship' },
-  { title: 'Intellectual Excellence Certificate', detail: 'GIK Institute, 2023–24' },
+  {
+    title: 'Dalda Foundation Trust Scholarship',
+    detail: 'Held since matriculation; continuing.',
+  },
+  {
+    title: 'Fauji Foundation Trust Scholarship',
+    detail: 'Held since matriculation; continuing.',
+  },
+  {
+    title: 'GIK Alumni Association Scholarship',
+    detail: 'Received in second year and again in the final (fourth) year, renewed after academic improvement.',
+  },
 ];
+
+export const ACADEMIC_RECOGNITION = [
+  {
+    title: 'Intellectual Excellence Certificate 2023–24',
+    detail: 'GIK Institute · presented by the Pro-Rector · Feb 2024',
+  },
+];
+
+// Certificates already shown elsewhere on the page (awards, education), hidden from the certificate list to avoid duplicates.
+export const CERTIFICATES_SHOWN_ELSEWHERE = ['cert-1', 'cert-5', 'cert-9', 'cert-12'];

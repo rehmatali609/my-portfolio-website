@@ -2,6 +2,7 @@
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 module.exports = {
+  darkMode: 'class',
   content: ['./app/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
@@ -14,6 +15,8 @@ module.exports = {
         muted: token('muted'),
         faint: token('faint'),
         accent: token('accent'),
+        'accent-fill': token('accent-fill'),
+        'on-accent': token('on-accent'),
       },
       borderColor: { DEFAULT: token('line') },
       fontFamily: {

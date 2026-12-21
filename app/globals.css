@@ -3,16 +3,39 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  /* Dark theme (default). Colours are RGB channels so Tailwind opacity modifiers work. */
+  :root,
+  .dark {
     --bg: 14 15 16;
     --surface: 22 24 26;
     --raised: 30 33 36;
     --line: 42 45 49;
     --ink: 236 234 228;
-    --muted: 160 160 152;
-    --faint: 112 113 108;
-    --accent: 198 242 78;
+    --muted: 166 166 158;
+    --faint: 136 137 131;
+    --accent: 198 242 78; /* accent for text, borders, dots */
+    --accent-fill: 198 242 78; /* filled buttons */
+    --on-accent: 14 15 16;
+    --card-shadow: 0 0 0 0 transparent;
+    --card-shadow-hover: 0 12px 32px -16px rgb(0 0 0 / 0.6);
     color-scheme: dark;
+  }
+
+  /* Light theme: warm off-white paper, charcoal text, olive accent for legible text on white. */
+  .light {
+    --bg: 247 246 242;
+    --surface: 255 255 255;
+    --raised: 242 241 236;
+    --line: 226 224 217;
+    --ink: 24 25 27;
+    --muted: 78 80 84;
+    --faint: 104 106 110;
+    --accent: 77 124 15;
+    --accent-fill: 198 242 78;
+    --on-accent: 24 25 27;
+    --card-shadow: 0 1px 2px rgb(24 25 27 / 0.04), 0 6px 20px -12px rgb(24 25 27 / 0.12);
+    --card-shadow-hover: 0 2px 4px rgb(24 25 27 / 0.05), 0 18px 36px -18px rgb(24 25 27 / 0.22);
+    color-scheme: light;
   }
 
   html {
@@ -21,11 +44,12 @@
 
   body {
     @apply bg-bg text-ink;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
-    background: rgb(var(--accent) / 0.85);
-    color: rgb(var(--bg));
+    background: rgb(var(--accent-fill) / 0.85);
+    color: rgb(var(--on-accent));
   }
 
   :focus-visible {
@@ -36,6 +60,29 @@
 }
 
 @layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+    box-shadow: var(--card-shadow);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .card-hover:hover {
+    border-color: rgb(var(--faint) / 0.6);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-accent-fill text-on-accent hover:brightness-95;
+  }
+  .btn-secondary {
+    @apply btn border border-line text-ink hover:border-faint;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.16em] text-accent;
+  }
+
   /* Hidden only once JS has marked the page, so content never stays invisible without JS. */
   .reveal-on .reveal {
     opacity: 0;
@@ -45,6 +92,14 @@
   .reveal-on .reveal[data-visible='true'] {
     opacity: 1;
     transform: none;
+  }
+  /* Timeline: the dot pops in shortly after its entry fades in */
+  .reveal-on .timeline-item .timeline-dot {
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.6, 1) 0.2s;
+  }
+  .reveal-on .timeline-item[data-visible='true'] .timeline-dot {
+    transform: scale(1);
   }
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
@@ -73,14 +128,47 @@
   animation: fade-up 0.7s ease both;
 }
 
+@keyframes portrait-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.portrait-enter {
+  animation: portrait-enter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+
+.portrait-float {
+  animation: portrait-float 7s ease-in-out 1s infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fade-up {
+  .fade-up,
+  .portrait-enter,
+  .portrait-float {
     animation: none;
   }
   html {
     scroll-behavior: auto;
   }
-  .reveal-on .reveal {
+  .reveal-on .reveal,
+  .reveal-on .timeline-item .timeline-dot {
     opacity: 1;
     transform: none;
     transition: none;

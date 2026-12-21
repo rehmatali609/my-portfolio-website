@@ -4,19 +4,24 @@ export interface Project {
   tagline: string;
   description: string;
   tags: string[];
+  /** e.g. 'Completed', 'In progress', 'Hackathon prototype' */
+  status?: string;
+  statusNote?: string;
+  problem?: string;
+  implementation?: string[];
+  results?: string;
   award?: string;
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
   period?: string;
   team?: string;
-  highlights?: string[];
+  /** Figure shown in light theme (and dark theme when imageDark is absent). */
   image?: string;
+  imageDark?: string;
   imageAlt?: string;
+  /** 'light' = the figure has its own light background, framed the same in both themes. */
   imageTheme?: 'light' | 'dark';
-  status?: string;
-  proofImage?: string;
-  proofCaption?: string;
 }
 
 export interface ExperienceItem {
@@ -24,40 +29,43 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
+  /** YYYY-MM, used for sorting */
+  start: string;
+  /** YYYY-MM; absent = ongoing */
+  end?: string;
+  /** Keep at the end of the ongoing group */
+  pinLast?: boolean;
   location?: string;
   supervisors?: string;
   description: string;
   bullets: string[];
   tags: string[];
-  proofImage?: string;
-  proofCaption?: string;
 }
+
+export type SkillLevel = 'hands-on' | 'familiar';
 
 export interface SkillCategory {
   category: string;
-  skills: string[];
+  skills: { name: string; level: SkillLevel }[];
 }
 
 export interface Award {
   title: string;
   subtitle: string;
-  year?: string;
-  highlight?: boolean;
-  proofImage?: string;
-  proofCaption?: string;
+  group: 'competition' | 'leadership';
 }
 
 export interface ResearchProject {
   title: string;
   collaborators: string;
+  status: string;
+  period: string;
+  supervisors: string;
   overview: string;
-  supervisors?: string;
-  period?: string;
-  focus?: string[];
-  phases: {
-    phase: string;
-    details: string;
-  }[];
+  areas: string[];
+  objectives: string[];
+  phases: { phase: string; details: string }[];
+  tools: string[];
   tags: string[];
 }
 
@@ -73,8 +81,6 @@ export interface Certification {
   category?: string;
   credentialUrl?: string;
   highlight?: boolean;
-  proofImage?: string;
-  proofCaption?: string;
 }
 
 export interface StatLabel {
@@ -102,6 +108,3 @@ export interface SocialLink {
   icon: 'tiktok' | 'instagram' | 'youtube' | 'facebook' | 'twitter' | 'linkedin' | 'github';
   handle: string;
 }
-
-
-

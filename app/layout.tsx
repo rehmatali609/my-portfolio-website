@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { PERSONAL_INFO } from '@/lib/data';
+import { themeInitScript } from '@/lib/theme';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const display = Instrument_Serif({ subsets: ['latin'], weight: '400', variable: '--font-display', display: 'swap' });
@@ -34,12 +35,16 @@ export const metadata: Metadata = {
     siteName: PERSONAL_INFO.name,
     type: 'profile',
     locale: 'en_US',
-    images: [{ url: '/profile.jpg', width: 1024, height: 1024, alt: 'Portrait of Rehmat Ali' }],
   },
-  twitter: { card: 'summary', title, description, images: ['/profile.jpg'] },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
-export const viewport: Viewport = { themeColor: '#0e0f10' };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0e0f10' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f6f2' },
+  ],
+};
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -56,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal-on')" }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="font-sans antialiased">
         <a

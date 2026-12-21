@@ -2,47 +2,51 @@ import { ArrowUpRight } from 'lucide-react';
 import Section from './Section';
 import Reveal from './Reveal';
 import { EXPERIENCES, PERSONAL_INFO } from '@/lib/data';
-
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-
-/** Sort key from the start of a period string such as "Jul 2026 – Aug 2026" or "2023 – Present". */
-function startKey(period: string) {
-  const match = period.match(/(?:([A-Za-z]{3})\s+)?(\d{4})/);
-  if (!match) return 0;
-  const month = match[1] ? MONTHS.indexOf(match[1].toLowerCase()) : 0;
-  return Number(match[2]) * 12 + Math.max(month, 0);
-}
+import { sortExperience } from '@/lib/experience';
 
 export default function Experience() {
-  const items = [...EXPERIENCES].sort((a, b) => startKey(b.period) - startKey(a.period));
+  const items = sortExperience(EXPERIENCES);
 
   return (
-    <Section id="experience" eyebrow="Roles and responsibilities" title="Experience">
-      <ol className="relative ml-1 border-l border-line">
-        {items.map((item) => (
-          <li key={item.id} className="relative pb-12 pl-8 last:pb-0 sm:pl-10">
-            <span aria-hidden className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border-2 border-bg bg-accent" />
-            <Reveal className="grid gap-2 md:grid-cols-[11rem_1fr] md:gap-10">
-              <p className="font-mono text-xs text-faint md:pt-1.5">{item.period.split(' · ')[0]}</p>
-              <div>
-                <h3 className="text-lg font-semibold text-ink">{item.role}</h3>
-                <p className="text-muted">
-                  {item.organization.replace(' · Part-time', '')}
-                  {item.location ? ` · ${item.location.replace(' · Remote', ', remote')}` : ''}
-                </p>
-                {item.supervisors && <p className="mt-0.5 text-sm text-faint">Supervised by {item.supervisors}</p>}
-                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
-                  {item.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3">
-                      <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-faint" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </li>
-        ))}
+    <Section id="experience" eyebrow="Roles and responsibilities" title="Experience" intro="Current roles first, then past roles from most recent.">
+      <ol className="relative ml-1.5 border-l border-line">
+        {items.map((item) => {
+          const current = !item.end;
+          return (
+            <li key={item.id} className="relative pb-12 pl-8 last:pb-0 sm:pl-10">
+              <Reveal className="timeline-item relative grid gap-2 md:grid-cols-[11rem_1fr] md:gap-10">
+                <span
+                  aria-hidden
+                  className={`timeline-dot absolute -left-[38.5px] top-1.5 sm:-left-[46.5px] h-3 w-3 rounded-full border-2 border-bg ${current ? 'bg-accent' : 'bg-faint'}`}
+                />
+                <div className="md:pt-0.5">
+                  <p className="font-mono text-xs text-faint">{item.period}</p>
+                  {current && (
+                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                      Current
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-ink">{item.role}</h3>
+                  <p className="text-muted">
+                    {item.organization}
+                    {item.location ? <span className="text-faint"> · {item.location}</span> : null}
+                  </p>
+                  {item.supervisors && <p className="mt-0.5 text-sm text-faint">Supervised by {item.supervisors}</p>}
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3">
+                        <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-faint" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </li>
+          );
+        })}
       </ol>
       <a
         href={PERSONAL_INFO.linkedinExperienceUrl}

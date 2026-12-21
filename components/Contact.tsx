@@ -90,7 +90,7 @@ export default function Contact() {
 
         <Reveal delay={100}>
           {status === 'sent' || status === 'mailto' ? (
-            <div className="rounded-2xl border border-line bg-surface p-6" role="status">
+            <div className="card p-6" role="status">
               <p className="font-medium text-ink">
                 {status === 'sent' ? 'Thanks, your message was sent.' : 'Your email app should now be open with the message.'}
               </p>
@@ -99,7 +99,7 @@ export default function Contact() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="card space-y-4 p-6 sm:p-8">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-sm text-muted">
                   Name
@@ -140,7 +140,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="btn-primary px-6 disabled:opacity-50"
               >
                 {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>

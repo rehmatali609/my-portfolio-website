@@ -8,6 +8,7 @@ import Education from '@/components/Education';
 import Achievements from '@/components/Achievements';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import BackToTop from '@/components/BackToTop';
 
 export default function Home() {
   return (
@@ -15,8 +16,8 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Projects />
         <Research />
+        <Projects />
         <Experience />
         <Skills />
         <Education />
@@ -24,6 +25,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
