@@ -157,6 +157,16 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    id: 'ecommerce-eks',
+    title: 'Microservices E-Commerce on AWS EKS',
+    tagline: 'Three-tier Kubernetes deployment with Helm, ALB ingress and persistent storage',
+    description:
+      "Deployed Stan's Robot Shop, an open-source microservices store (Node.js, Java, Python, Go and PHP services backed by MongoDB, MySQL, Redis and RabbitMQ), to Amazon EKS. Set up the cluster with eksctl, IAM OIDC service accounts, the AWS Load Balancer Controller for ALB ingress, and the EBS CSI driver for database volumes, with a step-by-step runbook in the repo.",
+    tags: ['AWS EKS', 'Kubernetes', 'Helm', 'eksctl', 'IAM', 'Docker'],
+    githubUrl: 'https://github.com/rehmatali609/E-Commerce-Application-Using-AWS-EKS',
+    featured: true,
+  },
+  {
     id: 'quantum-ai',
     title: 'Quantum-AI Hybrid Model',
     tagline: 'Superposition Portfolio Optimization Tool',
