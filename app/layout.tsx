@@ -1,38 +1,72 @@
-import type { Metadata } from 'next';
-import { Inter, Source_Serif_4 } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/ThemeProvider';
+import { PERSONAL_INFO } from '@/lib/data';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif', display: 'swap' });
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const display = Instrument_Serif({ subsets: ['latin'], weight: '400', variable: '--font-display', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
+const title = 'Rehmat Ali — Computer Engineering, GIK Institute';
 const description =
-  'Rehmat Ali, Computer Engineering student at GIK Institute. Embedded systems security, RISC-V verification, software and machine learning projects.';
-
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'http://localhost:3000';
+  'Rehmat Ali is a computer engineering undergraduate at GIK Institute working on embedded systems security, binary code analysis and RISC-V firmware verification, with projects in machine learning, cloud and signal processing.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'Rehmat Ali — Computer Engineering, GIK Institute',
+  metadataBase: new URL(PERSONAL_INFO.siteUrl),
+  title,
   description,
-  authors: [{ name: 'Rehmat Ali' }],
+  authors: [{ name: PERSONAL_INFO.name, url: PERSONAL_INFO.siteUrl }],
+  keywords: [
+    'Rehmat Ali',
+    'Computer Engineering',
+    'GIK Institute',
+    'Embedded systems security',
+    'Binary code analysis',
+    'Formal verification',
+    'RISC-V',
+    'Machine learning',
+  ],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Rehmat Ali',
+    title,
     description,
-    type: 'website',
+    url: '/',
+    siteName: PERSONAL_INFO.name,
+    type: 'profile',
     locale: 'en_US',
-    siteName: 'Rehmat Ali',
-    images: ['/profile.jpg'],
+    images: [{ url: '/profile.jpg', width: 1024, height: 1024, alt: 'Portrait of Rehmat Ali' }],
   },
+  twitter: { card: 'summary', title, description, images: ['/profile.jpg'] },
+};
+
+export const viewport: Viewport = { themeColor: '#0e0f10' };
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PERSONAL_INFO.name,
+  url: PERSONAL_INFO.siteUrl,
+  image: `${PERSONAL_INFO.siteUrl}/profile.jpg`,
+  jobTitle: 'Computer Engineering undergraduate and researcher',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Ghulam Ishaq Khan Institute of Engineering Sciences and Technology' },
+  sameAs: [PERSONAL_INFO.github, PERSONAL_INFO.linkedin],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${serif.variable}`} suppressHydrationWarning>
-      <body className="bg-paper font-sans text-ink antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal-on')" }} />
+      </head>
+      <body className="font-sans antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-bg"
+        >
+          Skip to content
+        </a>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </body>
     </html>
   );

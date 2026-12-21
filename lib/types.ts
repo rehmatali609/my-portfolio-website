@@ -13,6 +13,8 @@ export interface Project {
   highlights?: string[];
   image?: string;
   imageAlt?: string;
+  imageTheme?: 'light' | 'dark';
+  status?: string;
   proofImage?: string;
   proofCaption?: string;
 }
@@ -49,6 +51,9 @@ export interface ResearchProject {
   title: string;
   collaborators: string;
   overview: string;
+  supervisors?: string;
+  period?: string;
+  focus?: string[];
   phases: {
     phase: string;
     details: string;

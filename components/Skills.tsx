@@ -1,18 +1,18 @@
 import Section from './Section';
-import { RELEVANT_COURSES, SKILL_CATEGORIES } from '@/lib/data';
+import Reveal from './Reveal';
+import { SKILL_CATEGORIES } from '@/lib/data';
 
 export default function Skills() {
-  const rows = [...SKILL_CATEGORIES, { category: 'Coursework', skills: RELEVANT_COURSES }];
   return (
-    <Section id="skills" title="Skills">
-      <dl className="space-y-4">
-        {rows.map((row) => (
-          <div key={row.category} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-            <dt className="text-sm font-medium text-ink sm:pt-0.5">{row.category}</dt>
-            <dd className="leading-relaxed text-muted">{row.skills.join(', ')}</dd>
-          </div>
+    <Section id="skills" eyebrow="Toolbox" title="Technical skills">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SKILL_CATEGORIES.map((group, i) => (
+          <Reveal key={group.category} delay={i * 60} className="h-full rounded-2xl border border-line bg-surface p-6 sm:p-7">
+            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{group.category}</h3>
+            <p className="mt-4 leading-relaxed text-ink">{group.skills.join(', ')}</p>
+          </Reveal>
         ))}
-      </dl>
+      </div>
     </Section>
   );
 }

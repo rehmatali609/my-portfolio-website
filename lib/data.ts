@@ -2,9 +2,11 @@ import { ExperienceItem, Project, SkillCategory, Award, ResearchProject, Certifi
 
 export const PERSONAL_INFO = {
   name: 'Rehmat Ali',
-  role: 'Computer Engineering student, GIK Institute',
-  headline:
-    'Computer engineering student at GIK Institute. I work on embedded systems security and RISC-V verification, and I build software and machine learning tools.',
+  role: 'Computer Engineering, GIK Institute',
+  headline: 'Computer engineer working on embedded systems security, RISC-V firmware verification and applied machine learning.',
+  intro:
+    'I am a Computer Engineering undergraduate at GIK Institute and an undergraduate researcher in the ARES Research Group, where I work on binary code analysis and formal verification for embedded firmware. Alongside research I build software and ML systems, from full-stack applications to a retrieval-augmented assistant for hardware research papers.',
+  availability: "Open to Master's research positions and hardware, embedded and software internships",
   location: 'Skardu, Gilgit-Baltistan, Pakistan',
   email: 'rehmatalisabiry202@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/',
@@ -13,11 +15,7 @@ export const PERSONAL_INFO = {
   linkedinCertificationsUrl: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/details/certifications/',
   github: 'https://github.com/rehmatali609',
   resumeUrl: 'https://drive.google.com/drive/folders/1SfJjzSFz6LdsbG2jBFS8O64u4PtbpMuS?usp=sharing',
-  about: [
-    "I study Computer Engineering at GIK Institute. Most of my time goes into research with the ARES group, where I look at binary code analysis and formal verification for embedded firmware, with RISC-V as the target architecture.",
-    'Outside research I build software: full-stack web apps, hackathon prototypes, and lately a retrieval-augmented assistant that answers questions about hardware research papers with page-level citations.',
-    "I've won three hackathon awards, I lead programming for Team Techno (GIKI's robotics team), and I tutor mathematics on Preply.",
-  ],
+  siteUrl: 'https://rehmat-ali-portfolio-website.vercel.app',
 };
 
 
@@ -137,100 +135,119 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: 'silicon-research-copilot',
-    title: 'Silicon Research Copilot',
-    tagline: 'A research assistant for RISC-V, EDA and accelerator papers',
-    period: '2026',
-    team: 'With Sajjad Akbar Khan · DS462 Generative AI with LLMs, GIKI',
+    id: 'adaptive-delivery-drone',
+    title: 'AI-Based Adaptive Control of Autonomous Delivery Drones',
+    tagline: 'Final-year project: payload-aware flight control, obstacle detection and navigation',
+    status: 'In progress',
+    team: 'Four-member team · Supervisor Dr. Husn-ul-Maab · GIKI',
     description:
-      "Answers questions from 16 hardware research papers and cites the paper, section and page for each claim. When the papers don't support an answer, it says so instead of guessing.",
-    highlights: [
-      'Encoder-only, decoder-only and encoder–decoder Transformers written from scratch in PyTorch, including attention, masks and tokenizer.',
-      'Hybrid FAISS + BM25 retrieval over 1,389 section-aware chunks. Citations come from stored chunk metadata, so page numbers cannot be invented by the model.',
-      'LoRA fine-tuning of Qwen2.5-0.5B-Instruct on CPU (rank 16, 0.44% of weights trained). Validation loss went from 1.05 to 0.51.',
-      'On a 43-question benchmark, retrieval raised key-fact recall from 0.15 (base model) to 0.45. The LoRA model became too cautious and refused 57% of answerable questions; the report covers this as a failure case.',
-    ],
-    tags: ['PyTorch', 'RAG', 'FAISS', 'LoRA / PEFT', 'Hugging Face', 'Streamlit'],
-    githubUrl: 'https://github.com/rehmatali609/silicon-research-copilot',
-    image: '/projects/silicon-copilot-architecture.png',
-    imageAlt: 'Silicon Research Copilot architecture: offline indexing and online question answering pipeline',
+      'An autonomous hexacopter designed to keep stable flight as its payload changes while detecting obstacles and planning safe paths. My part covers the embedded flight-control architecture (Pixhawk with an NVIDIA Jetson companion computer), PX4–ROS 2 integration over uXRCE-DDS, and a model reference adaptive controller (MRAC) to be compared against the baseline PID.',
+    tags: ['PX4', 'ROS 2', 'Pixhawk', 'Jetson Orin Nano', 'Adaptive Control (MRAC)'],
+    image: '/projects/drone-mrac-diagram.png',
+    imageAlt: 'Model reference adaptive control loop: reference model, controller, hexacopter and adaptation law',
+    imageTheme: 'light',
     featured: true,
   },
   {
-    id: 'ecommerce-eks',
-    title: 'Microservices E-Commerce on AWS EKS',
-    tagline: 'Three-tier Kubernetes deployment with Helm, ALB ingress and persistent storage',
+    id: 'silicon-research-copilot',
+    title: 'Silicon Research Copilot',
+    tagline: 'RAG research assistant for RISC-V, EDA and accelerator papers',
     description:
-      "Deployed Stan's Robot Shop, an open-source microservices store (Node.js, Java, Python, Go and PHP services backed by MongoDB, MySQL, Redis and RabbitMQ), to Amazon EKS. Set up the cluster with eksctl, IAM OIDC service accounts, the AWS Load Balancer Controller for ALB ingress, and the EBS CSI driver for database volumes, with a step-by-step runbook in the repo.",
-    tags: ['AWS EKS', 'Kubernetes', 'Helm', 'eksctl', 'IAM', 'Docker'],
+      'Answers technical questions from a corpus of hardware research papers and cites the paper, section and page behind each answer. Built with from-scratch Transformers, hybrid retrieval and LoRA fine-tuning.',
+    tags: ['PyTorch', 'RAG', 'FAISS', 'LoRA', 'Hugging Face'],
+    githubUrl: 'https://github.com/rehmatali609/silicon-research-copilot',
+    image: '/projects/silicon-copilot-architecture.png',
+    imageAlt: 'Silicon Research Copilot pipeline: PDF ingestion, chunking, hybrid retrieval, language model and citation validation',
+    imageTheme: 'light',
+    featured: true,
+  },
+  {
+    id: 'robot-shop-eks',
+    title: 'Robot Shop on AWS EKS',
+    tagline: 'Microservices e-commerce deployment on Kubernetes',
+    description:
+      "Deployed Stan's Robot Shop, an open-source polyglot microservices store, to Amazon EKS with Helm, ALB ingress through the AWS Load Balancer Controller, IAM OIDC service accounts and EBS-backed storage.",
+    tags: ['AWS EKS', 'Kubernetes', 'Helm', 'eksctl', 'Docker'],
     githubUrl: 'https://github.com/rehmatali609/E-Commerce-Application-Using-AWS-EKS',
+    image: '/projects/robot-shop-eks.svg',
+    imageAlt: 'Deployment diagram: users reach an Application Load Balancer, the web service and seven microservices with their data stores inside an EKS cluster',
+    featured: true,
+  },
+  {
+    id: 'dsp-radar',
+    title: 'DSP Radar Processing Framework',
+    tagline: 'Adaptive clutter mitigation and CFAR target detection',
+    description:
+      'MATLAB DSP suite implementing LFM pulse generation, Chebyshev-windowed matched filtering (41 dB sidelobe suppression), MTI + LMS clutter cancellation, and CA/OS/GO-CFAR detection.',
+    tags: ['MATLAB', 'Signal Processing', 'LFM Waveforms', 'Adaptive Filtering', 'CFAR'],
     featured: true,
   },
   {
     id: 'quantum-ai',
     title: 'Quantum-AI Hybrid Model',
-    tagline: 'Superposition Portfolio Optimization Tool',
-    description: 'Combines QUBO quantum optimization with NLP market sentiment analysis for large-scale portfolio management — achieving 50x processing speedup and 10% higher ROI across 10,000+ assets.',
+    tagline: 'Superposition portfolio optimisation tool',
+    description:
+      'Combines QUBO quantum optimisation with NLP market-sentiment analysis for large-scale portfolio management, achieving a 50x processing speedup and 10% higher ROI across 10,000+ assets.',
     tags: ['QUBO', 'NLP', 'Python', 'Quantum Simulation', 'Financial Engineering'],
-    award: '1st Place Winner @ Hackathon',
-            featured: true
+    award: '1st place, hackathon',
+    featured: true,
   },
   {
     id: 'quicklearn',
     title: 'QuickLearn',
-    tagline: 'AI Lecture Summarizer & Practice Generator',
-    description: 'Full-stack application transcribing raw audio/video lectures into structured study guides, key term extractions, and automated practice quizzes with PDF/DOCX export.',
+    tagline: 'AI lecture summariser and practice generator',
+    description:
+      'Full-stack application that transcribes lecture audio and video into structured study guides, key-term lists and practice quizzes, with PDF/DOCX export.',
     tags: ['React', 'TypeScript', 'Node.js', 'AssemblyAI', 'NLP'],
-    award: 'Best UI/UX Award @ Hackathon',
-            featured: true
+    award: 'Best UI/UX, hackathon',
+    featured: true,
   },
   {
     id: 'kirayadar',
     title: 'Kirayadar',
-    tagline: 'FinTech Rental Trust & Transparency Platform',
-    description: 'Built under the "Money Moves" hackathon theme to enforce ledger accountability and transparent dispute mitigation between residential landlords and tenants.',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'FinTech', 'REST API'],
-    award: '3rd Place Finish @ Money Moves',
-            featured: true
-  },
-  {
-    id: 'dsp-radar',
-    title: 'DSP Radar Processing Framework',
-    tagline: 'Adaptive Clutter Mitigation & CFAR Target Detection',
-    description: 'MATLAB DSP suite implementing LFM pulse generation, Chebyshev windowed matched filtering (41 dB sidelobe suppression), MTI + LMS clutter cancellation, and CA/OS/GO-CFAR detection.',
-    tags: ['MATLAB', 'Digital Signal Processing', 'LFM Waveforms', 'Adaptive Filtering', 'CFAR'],
-        featured: false
-  },
-  {
-    id: 'pca-stock',
-    title: 'PCA Stock Market Dimensionality Reduction',
-    tagline: 'High-Precision Covariance Eigendecomposition Framework',
-    description: 'Eigendecomposition framework retaining 85–90% variance across multi-asset financial series, validated to 1e-13 numerical precision with robustness testing at 10 dB SNR.',
-    tags: ['MATLAB', 'Linear Algebra', 'PCA', 'Data Analysis', 'Numerical Methods'],
-        featured: false
+    tagline: 'FinTech rental trust and transparency platform',
+    description:
+      'Built for the "Money Moves" hackathon to enforce ledger accountability and transparent dispute handling between landlords and tenants.',
+    tags: ['React', 'Node.js', 'PostgreSQL', 'REST API'],
+    award: '3rd place, Money Moves',
+    featured: false,
   },
   {
     id: 'colorchat',
     title: 'ColorChat',
-    tagline: 'Real-Time Concurrent Messaging Platform',
-    description: 'Evolved from a multi-threaded TCP server with custom length-prefixed JSON protocol into a full-stack platform with WebSockets, ORM persistence, read receipts, and cross-machine deployment.',
-    tags: ['Flask', 'Socket.IO', 'SQLAlchemy', 'PostgreSQL', 'Python', 'JavaScript'],
-            featured: true
+    tagline: 'Real-time concurrent messaging platform',
+    description:
+      'Grew from a multi-threaded TCP server with a custom length-prefixed JSON protocol into a full-stack platform with WebSockets, ORM persistence, read receipts and cross-machine deployment.',
+    tags: ['Flask', 'Socket.IO', 'SQLAlchemy', 'PostgreSQL'],
+    featured: false,
   },
   {
     id: 'giksphere',
     title: 'GIKSphere',
-    tagline: 'Normalized Campus Social & Moderation Platform',
-    description: 'Full-stack campus network featuring authenticated user profiles, categorized discussion boards, direct messaging, and an admin moderation panel built on a 3NF DBMS schema.',
-    tags: ['Flask', 'PostgreSQL', 'HTML/CSS', 'JavaScript', 'DBMS'],
-            featured: false
-  }
+    tagline: 'Campus social and moderation platform',
+    description:
+      'Full-stack campus network with authenticated profiles, categorised discussion boards, direct messaging and an admin moderation panel, built on a 3NF database schema.',
+    tags: ['Flask', 'PostgreSQL', 'JavaScript', 'DBMS'],
+    featured: false,
+  },
+  {
+    id: 'pca-stock',
+    title: 'PCA for Stock Market Data',
+    tagline: 'Covariance eigendecomposition framework',
+    description:
+      'Eigendecomposition framework retaining 85–90% of variance across multi-asset financial series, validated to 1e-13 numerical precision with robustness tests at 10 dB SNR.',
+    tags: ['MATLAB', 'Linear Algebra', 'PCA', 'Numerical Methods'],
+    featured: false,
+  },
 ];
 
 export const RESEARCH: ResearchProject = {
-  title: 'Embedded Systems Security & Reliability via Advanced Formal Binary Code Analysis',
+  title: 'Binary Code Analysis for Enhanced Security and Reliability in Embedded Systems',
   collaborators: 'ARES Group, GIKI × NESCOM',
-  overview: 'Dual-phase research focused on embedded systems security vulnerabilities and formal reliability correctness, using advanced binary code analysis.',
+  overview: 'A two-phase study of embedded software security and reliability at the binary level: first evaluating how faithfully existing analysis tools recover program structure, then applying formal methods to RISC-V firmware.',
+  supervisors: 'Dr. Muhammad Irfan and Dr. Fahad Bin Muslim',
+  period: 'Mar 2026 – present',
+  focus: ['Binary analysis', 'Abstract interpretation', 'Formal verification', 'RISC-V firmware', 'SMT-based translation validation'],
   phases: [
     {
       phase: 'Phase 1: Empirical Tool & Vulnerability Evaluation',
@@ -716,3 +733,17 @@ export const FEATURED_PROOFS = [
   }
 ];
 
+
+export const EDUCATION = [
+  {
+    degree: 'B.S. Computer Engineering',
+    institution: 'Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI)',
+    period: '2023 – present',
+  },
+];
+
+export const SCHOLARSHIPS = [
+  { title: 'DFT Scholarship', detail: 'Merit-based academic scholarship' },
+  { title: 'Fauji Foundation Scholarship', detail: 'Merit-based academic scholarship' },
+  { title: 'Intellectual Excellence Certificate', detail: 'GIK Institute, 2023–24' },
+];
