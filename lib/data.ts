@@ -5,8 +5,8 @@ export const PERSONAL_INFO = {
   role: 'Computer Engineering, GIK Institute',
   headline: 'Computer engineer working on embedded systems security, RISC-V firmware verification and applied machine learning.',
   intro:
-    'I am a Computer Engineering undergraduate at GIK Institute and an undergraduate researcher in the ARES Research Group, where I work on binary code analysis and formal verification for embedded firmware. Alongside research I build software and ML systems, from full-stack applications to a retrieval-augmented assistant for hardware research papers.',
-  availability: "Open to Master's research positions and hardware, embedded and software internships",
+    'I am a final year Computer Engineering undergraduate at GIK Institute and an undergraduate researcher in the ARES Research Group, where I work on binary code analysis and formal verification for embedded firmware. Alongside research I build software and ML systems, from full-stack applications to a retrieval-augmented assistant for hardware research papers.',
+  availability: "Open to Master's research positions and computer hardware, embedded and software internships or jobs",
   location: 'Skardu, Gilgit-Baltistan, Pakistan',
   email: 'rehmatalisabiry202@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/',
@@ -141,6 +141,29 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: 'adaptive-delivery-drone',
+    title: 'AI-Based Adaptive Control of Autonomous Delivery Drones',
+    tagline: 'Final-year project: payload-aware autonomous hexacopter',
+    status: 'In progress',
+    statusNote: 'Simulation complete; hardware build and real-world comparison ongoing',
+    team: 'Four-member team · Supervisor Dr. Husn-ul-Maab · Co-supervisors Dr. Fahad Bin Muslim and Dr. M. Irfan',
+    problem:
+      "Changing payloads shift a multirotor's centre of gravity and inertia, which fixed-gain PID control handles poorly, while delivery flights also need to detect and avoid obstacles.",
+    description:
+      'A hexacopter that keeps stable flight as its payload changes, detects obstacles and plans safe local paths. My part is the embedded flight-control architecture and the adaptive controller.',
+    implementation: [
+      'Pixhawk flight controller running PX4, with an NVIDIA Jetson companion computer for perception and planning.',
+      'PX4–ROS 2 integration over the uXRCE-DDS bridge for state, sensor data and trajectory setpoints.',
+      'Depth camera / LiDAR obstacle detection and local path planning by teammates.',
+      'Model reference adaptive control (MRAC), evaluated against a baseline PID controller.',
+    ],
+    tags: ['PX4', 'ROS 2', 'Pixhawk', 'NVIDIA Jetson', 'MRAC', 'Embedded Systems'],
+    image: '/projects/drone-mrac-diagram.png',
+    imageAlt: 'Model reference adaptive control loop: reference model, controller, hexacopter and adaptation law',
+    imageTheme: 'light',
+    featured: true,
+  },
+  {
     id: 'silicon-research-copilot',
     title: 'Silicon Research Copilot',
     tagline: 'Citation-grounded research assistant for RISC-V, EDA and accelerator literature',
@@ -163,29 +186,6 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/rehmatali609/Silicon-Research-Copilot',
     image: '/projects/silicon-copilot-architecture.png',
     imageAlt: 'Silicon Research Copilot pipeline: PDF ingestion, chunking, hybrid retrieval, language model and citation validation',
-    imageTheme: 'light',
-    featured: true,
-  },
-  {
-    id: 'adaptive-delivery-drone',
-    title: 'AI-Based Adaptive Control of Autonomous Delivery Drones',
-    tagline: 'Final-year project: payload-aware autonomous hexacopter',
-    status: 'In progress',
-    statusNote: 'Simulation complete; hardware build and real-world comparison ongoing',
-    team: 'Four-member team · Supervisor Dr. Husn-ul-Maab · Co-supervisors Dr. Fahad Bin Muslim and Dr. M. Irfan',
-    problem:
-      "Changing payloads shift a multirotor's centre of gravity and inertia, which fixed-gain PID control handles poorly, while delivery flights also need to detect and avoid obstacles.",
-    description:
-      'A hexacopter that keeps stable flight as its payload changes, detects obstacles and plans safe local paths. My part is the embedded flight-control architecture and the adaptive controller.',
-    implementation: [
-      'Pixhawk flight controller running PX4, with an NVIDIA Jetson companion computer for perception and planning.',
-      'PX4–ROS 2 integration over the uXRCE-DDS bridge for state, sensor data and trajectory setpoints.',
-      'Depth camera / LiDAR obstacle detection and local path planning by teammates.',
-      'Model reference adaptive control (MRAC), evaluated against a baseline PID controller.',
-    ],
-    tags: ['PX4', 'ROS 2', 'Pixhawk', 'NVIDIA Jetson', 'MRAC', 'Embedded Systems'],
-    image: '/projects/drone-mrac-diagram.png',
-    imageAlt: 'Model reference adaptive control loop: reference model, controller, hexacopter and adaptation law',
     imageTheme: 'light',
     featured: true,
   },
@@ -227,27 +227,32 @@ export const PROJECTS: Project[] = [
     image: '/projects/dsp-radar-light.svg',
     imageDark: '/projects/dsp-radar.svg',
     imageAlt: 'Radar processing chain: LFM pulse, matched filter, MTI and LMS clutter cancellation, CFAR detection',
-    featured: true,
+    featured: false,
   },
   {
     id: 'quantum-ai',
     title: 'Quantum-AI Hybrid Model',
-    tagline: 'Portfolio optimisation with QUBO and market sentiment',
+    tagline: 'QuantumWealth AI: quantum-inspired portfolio optimisation with market sentiment',
     status: 'Hackathon prototype',
     award: '1st place, AI Quantum Leap 2025',
+    team: 'Four-member team, equal contribution · with Sermad Mehdi, Syed Muhammad Naqi and Muhammad Mehdi Raza',
     problem:
-      'Choosing a portfolio is a combinatorial optimisation problem, and returns also depend on market sentiment that numeric data misses.',
+      'Choosing a portfolio is a combinatorial selection problem, and expected returns also move with market sentiment that price data alone misses.',
     description:
-      'A hackathon prototype that combines NLP sentiment analysis with a QUBO formulation of portfolio selection, solved by quantum simulation.',
+      'A Streamlit app that selects a portfolio from eight large-cap stocks by solving a QUBO with simulated annealing, adjusts expected returns with news sentiment, and splits the investment by risk–return ratio.',
     implementation: [
-      'NLP sentiment scores derived from market text and combined with return and risk estimates.',
-      'Portfolio selection formulated as a QUBO problem.',
-      'QUBO solved with a quantum-simulation optimiser in Python.',
+      'Expected return and volatility estimated from one year of price data per stock.',
+      'Hybrid sentiment score: 0.7 × pre-labelled news sentiment + 0.3 × DistilBERT (SST-2) via Hugging Face, added to expected returns.',
+      'Asset selection (k = 5) formulated as a QUBO and solved with the D-Wave neal simulated-annealing sampler, a classical stand-in for quantum annealing.',
+      'Funds weighted by return-to-volatility ratio and shown in an interactive Plotly dashboard.',
     ],
-    tags: ['Python', 'QUBO', 'Quantum Simulation', 'NLP'],
+    results:
+      'Working prototype that won first place. The repository contains no backtest of this code, so no speed or return figures are claimed here.',
+    tags: ['Python', 'QUBO', 'Simulated Annealing', 'Hugging Face', 'Streamlit'],
+    githubUrl: 'https://github.com/SermadMehdi/QuantumWealthAI',
     image: '/projects/quantum-ai-light.svg',
     imageDark: '/projects/quantum-ai.svg',
-    imageAlt: 'Pipeline: market text to sentiment scores, combined with return and risk into a QUBO model solved by quantum simulation',
+    imageAlt: 'Pipeline: price history and hybrid news sentiment feed sentiment-adjusted return and risk into a QUBO, solved by simulated annealing, then funds are allocated by return to volatility',
     featured: true,
   },
   {

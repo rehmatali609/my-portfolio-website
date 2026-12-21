@@ -65,7 +65,7 @@ function Figure({ project }: { project: Project }) {
       src={src}
       alt={project.imageAlt ?? project.title}
       fill
-      sizes="(max-width: 1200px) 100vw, 1100px"
+      sizes="(max-width: 1024px) 100vw, 560px"
       className={`object-contain transition-transform duration-500 group-hover:scale-[1.01] ${className}`}
     />
   );
@@ -77,7 +77,7 @@ function Figure({ project }: { project: Project }) {
       aria-label={`Open full-size figure: ${project.imageAlt ?? project.title}`}
       className={`block p-5 sm:p-8 ${framedLight ? 'bg-[#f4f4f1]' : 'bg-raised/60'}`}
     >
-      <span className="relative block h-56 w-full sm:h-80 lg:h-[26rem]">
+      <span className="relative block h-52 w-full sm:h-64">
       {project.imageDark ? (
         <>
           {img(project.imageDark, '[.light_&]:hidden')}
@@ -93,63 +93,60 @@ function Figure({ project }: { project: Project }) {
 
 function FeaturedProject({ project }: { project: Project }) {
   return (
-    <article className="card card-hover group overflow-hidden" aria-labelledby={`${project.id}-title`}>
+    <article className="card card-hover group flex h-full flex-col overflow-hidden" aria-labelledby={`${project.id}-title`}>
       <div className="border-b border-line">
         <Figure project={project} />
       </div>
-      <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge project={project} />
-            {project.award && <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">{project.award}</span>}
-            {project.period && <span className="font-mono text-[11px] text-faint">{project.period}</span>}
-          </div>
-          <div>
-            <h3 id={`${project.id}-title`} className="font-display text-3xl leading-tight text-ink sm:text-4xl">
-              {project.title}
-            </h3>
-            <p className="mt-1.5 text-muted">{project.tagline}</p>
-            {project.team && <p className="mt-1 text-xs text-faint">{project.team}</p>}
-            {project.statusNote && <p className="mt-2 text-sm text-accent">{project.statusNote}</p>}
-          </div>
-          <dl className="space-y-4 text-sm leading-relaxed">
-            {project.problem && (
-              <div>
-                <dt className="font-medium text-ink">Problem</dt>
-                <dd className="mt-1 text-muted">{project.problem}</dd>
-              </div>
-            )}
-            <div>
-              <dt className="font-medium text-ink">What it does</dt>
-              <dd className="mt-1 text-muted">{project.description}</dd>
-            </div>
-          </dl>
+      <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusBadge project={project} />
+          {project.award && <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">{project.award}</span>}
+          {project.period && <span className="font-mono text-[11px] text-faint">{project.period}</span>}
         </div>
-
-        <div className="flex flex-col gap-5 text-sm leading-relaxed">
+        <div>
+          <h3 id={`${project.id}-title`} className="font-display text-3xl leading-tight text-ink">
+            {project.title}
+          </h3>
+          <p className="mt-1.5 text-muted">{project.tagline}</p>
+          {project.team && <p className="mt-1 text-xs text-faint">{project.team}</p>}
+          {project.statusNote && <p className="mt-2 text-sm text-accent">{project.statusNote}</p>}
+        </div>
+        <dl className="space-y-4 text-sm leading-relaxed">
+          {project.problem && (
+            <div>
+              <dt className="font-medium text-ink">Problem</dt>
+              <dd className="mt-1 text-muted">{project.problem}</dd>
+            </div>
+          )}
+          <div>
+            <dt className="font-medium text-ink">What it does</dt>
+            <dd className="mt-1 text-muted">{project.description}</dd>
+          </div>
           {project.implementation && (
             <div>
-              <p className="font-medium text-ink">Implementation</p>
-              <ul className="mt-2 space-y-1.5 text-muted">
-                {project.implementation.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-faint" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <dt className="font-medium text-ink">Implementation</dt>
+              <dd>
+                <ul className="mt-2 space-y-1.5 text-muted">
+                  {project.implementation.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-faint" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           )}
-          {project.results && (
-            <div className="rounded-xl border border-line bg-raised/60 p-4">
-              <p className="font-medium text-ink">Results</p>
-              <p className="mt-1 text-muted">{project.results}</p>
-            </div>
-          )}
-          <div className="mt-auto space-y-4 pt-1">
-            <Tags tags={project.tags} />
-            <Links project={project} />
+        </dl>
+        {project.results && (
+          <div className="rounded-xl border border-line bg-raised/60 p-4 text-sm leading-relaxed">
+            <p className="font-medium text-ink">Results</p>
+            <p className="mt-1 text-muted">{project.results}</p>
           </div>
+        )}
+        <div className="mt-auto space-y-4 pt-1">
+          <Tags tags={project.tags} />
+          <Links project={project} />
         </div>
       </div>
     </article>
@@ -182,11 +179,11 @@ export default function Projects() {
       id="projects"
       eyebrow="Selected work"
       title="Projects"
-      intro="From generative AI and flight control to cloud infrastructure and radar signal processing. Results are shown only where they were measured."
+      intro="From flight control and generative AI to cloud infrastructure and quantum-inspired optimisation. Results are shown only where they were measured."
     >
-      <div className="space-y-8">
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
         {featured.map((project) => (
-          <Reveal key={project.id}>
+          <Reveal key={project.id} className="h-full">
             <FeaturedProject project={project} />
           </Reveal>
         ))}

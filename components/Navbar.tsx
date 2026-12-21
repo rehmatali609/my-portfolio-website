@@ -6,11 +6,11 @@ import ThemeToggle from './ThemeToggle';
 import { PERSONAL_INFO } from '@/lib/data';
 
 export const NAV_LINKS = [
+  { name: 'Education', href: '#education' },
   { name: 'Research', href: '#research' },
   { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
   { name: 'Skills', href: '#skills' },
-  { name: 'Education', href: '#education' },
   { name: 'Achievements', href: '#achievements' },
   { name: 'Contact', href: '#contact' },
 ];

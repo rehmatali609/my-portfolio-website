@@ -16,11 +16,11 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Education />
         <Research />
         <Projects />
         <Experience />
         <Skills />
-        <Education />
         <Achievements />
         <Contact />
       </main>
