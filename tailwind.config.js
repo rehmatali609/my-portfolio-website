@@ -1,45 +1,28 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   darkMode: 'class',
-  content: [
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./app/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       colors: {
-        dark: {
-          bg: '#0a0a0a',
-          card: '#121212',
-          border: '#262626',
-          muted: '#a3a3a3',
-        },
-        light: {
-          bg: '#f8fafc',
-          card: '#ffffff',
-          border: '#e2e8f0',
-          muted: '#64748b',
-        },
-        accent: {
-          amber: '#f59e0b',
-          glow: '#fbbf24',
-          subtle: 'rgba(245, 158, 11, 0.12)',
-        }
+        paper: token('paper'),
+        card: token('card'),
+        subtle: token('subtle'),
+        ink: token('ink'),
+        muted: token('muted'),
+        line: token('line'),
+        'line-strong': token('line-strong'),
+        accent: token('accent'),
+      },
+      borderColor: {
+        DEFAULT: token('line'),
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'sans-serif'],
-        mono: ['var(--font-jetbrains)', 'monospace'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'glow-pulse': 'glow 4s ease-in-out infinite alternate',
-      },
-      keyframes: {
-        glow: {
-          '0%': { opacity: '0.4', transform: 'scale(1)' },
-          '100%': { opacity: '0.8', transform: 'scale(1.05)' },
-        }
-      }
     },
   },
   plugins: [],

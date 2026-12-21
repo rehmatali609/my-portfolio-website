@@ -8,6 +8,11 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
+  period?: string;
+  team?: string;
+  highlights?: string[];
+  image?: string;
+  imageAlt?: string;
   proofImage?: string;
   proofCaption?: string;
 }

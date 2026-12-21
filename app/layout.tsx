@@ -1,40 +1,37 @@
 import type { Metadata } from 'next';
+import { Inter, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif', display: 'swap' });
+
+const description =
+  'Rehmat Ali, Computer Engineering student at GIK Institute. Embedded systems security, RISC-V verification, software and machine learning projects.';
+
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000';
+
 export const metadata: Metadata = {
-  title: 'Rehmat Ali | Computer Engineering Undergrade',
-  description:
-    'Personal portfolio of Rehmat Ali, Computer Engineering Undergraduate at GIKI. Specializing in RISC-V binary code analysis, low-level firmware, AI/ML, and full-stack software development.',
-  keywords: [
-    'Rehmat Ali',
-    'Computer Engineering',
-    'GIKI',
-    'RISC-V',
-    'Binary Code Analysis',
-    'Formal Verification',
-    'Full Stack Engineer',
-    'Hackathon Winner',
-  ],
+  metadataBase: new URL(siteUrl),
+  title: 'Rehmat Ali — Computer Engineering, GIK Institute',
+  description,
   authors: [{ name: 'Rehmat Ali' }],
   openGraph: {
-    title: 'Rehmat Ali | Computer Engineering Undergrade',
-    description:
-      'Building across software, embedded systems & AI. 3x Hackathon Winner and Undergraduate Researcher.',
+    title: 'Rehmat Ali',
+    description,
     type: 'website',
     locale: 'en_US',
-    siteName: 'Rehmat Ali Portfolio',
+    siteName: 'Rehmat Ali',
+    images: ['/profile.jpg'],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth dark" suppressHydrationWarning>
-      <body className="font-sans antialiased bg-neutral-950 text-neutral-100">
+    <html lang="en" className={`${inter.variable} ${serif.variable}`} suppressHydrationWarning>
+      <body className="bg-paper font-sans text-ink antialiased">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

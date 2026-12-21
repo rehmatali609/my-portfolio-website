@@ -2,9 +2,9 @@ import { ExperienceItem, Project, SkillCategory, Award, ResearchProject, Certifi
 
 export const PERSONAL_INFO = {
   name: 'Rehmat Ali',
-  role: 'Computer Engineering Undergraduate @ GIKI',
-  roleLine: 'Hardware/Software & AI/ML tools Enthusiast | 3× Hackathon Winner | Undergraduate Researcher | Embedded Systems Security & Reliability | Cloud & Quantum Computing | IoT | Deep Learning | Tutor',
-  summary: 'Moves across the stack from firmware to full-stack web apps, with research focused on advanced binary code analysis (evaluating embedded systems security & reliability) and a track record of shipping at hackathons.',
+  role: 'Computer Engineering student, GIK Institute',
+  headline:
+    'Computer engineering student at GIK Institute. I work on embedded systems security and RISC-V verification, and I build software and machine learning tools.',
   location: 'Skardu, Gilgit-Baltistan, Pakistan',
   email: 'rehmatalisabiry202@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/',
@@ -13,7 +13,11 @@ export const PERSONAL_INFO = {
   linkedinCertificationsUrl: 'https://www.linkedin.com/in/rehmat-ali-49a09932b/details/certifications/',
   github: 'https://github.com/rehmatali609',
   resumeUrl: 'https://drive.google.com/drive/folders/1SfJjzSFz6LdsbG2jBFS8O64u4PtbpMuS?usp=sharing',
-  about: "Hi there! I'm a Computer Engineering undergraduate at GIKI, working across software, hardware, and AI. I've shipped full-stack web apps, built with embedded systems and hardware/software toolchains, and applied AI/ML in real projects and research. I'm a 3× hackathon winner and undergraduate researcher in embedded systems security & reliability, using advanced binary code analysis — comfortable moving from low-level firmware to production backends, and looking to bring that range to a high-impact technical role.",
+  about: [
+    "I study Computer Engineering at GIK Institute. Most of my time goes into research with the ARES group, where I look at binary code analysis and formal verification for embedded firmware, with RISC-V as the target architecture.",
+    'Outside research I build software: full-stack web apps, hackathon prototypes, and lately a retrieval-augmented assistant that answers questions about hardware research papers with page-level citations.',
+    "I've won three hackathon awards, I lead programming for Team Techno (GIKI's robotics team), and I tutor mathematics on Preply.",
+  ],
 };
 
 
@@ -92,11 +96,11 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'bsg-coordinator',
-    role: 'Coordinator - (Social Media, Business development and Communication Coordinator)',
+    role: 'Coordinator, Social Media and Business Development',
     organization: 'BSG Leadership',
     period: 'Nov 2025 – Dec 2025',
     supervisors: undefined,
-    description: 'In recognition of hard-work in the Customer Relationship Management (CRM) setting (Odoo, Kit, & Notion), Digital Organization & Leveraging AI and Research & development',
+    description: 'Set up CRM tooling and digital workflows for the BSG leadership programme.',
     bullets: [
       'Configured CRM pipelines (Odoo, Kit, Notion) and integrated AI-assisted communication workflows for partner engagement.',
       'Drove digital organization, social media strategies, and business development operations.'
@@ -133,15 +137,33 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: 'silicon-research-copilot',
+    title: 'Silicon Research Copilot',
+    tagline: 'A research assistant for RISC-V, EDA and accelerator papers',
+    period: '2026',
+    team: 'With Sajjad Akbar Khan · DS462 Generative AI with LLMs, GIKI',
+    description:
+      "Answers questions from 16 hardware research papers and cites the paper, section and page for each claim. When the papers don't support an answer, it says so instead of guessing.",
+    highlights: [
+      'Encoder-only, decoder-only and encoder–decoder Transformers written from scratch in PyTorch, including attention, masks and tokenizer.',
+      'Hybrid FAISS + BM25 retrieval over 1,389 section-aware chunks. Citations come from stored chunk metadata, so page numbers cannot be invented by the model.',
+      'LoRA fine-tuning of Qwen2.5-0.5B-Instruct on CPU (rank 16, 0.44% of weights trained). Validation loss went from 1.05 to 0.51.',
+      'On a 43-question benchmark, retrieval raised key-fact recall from 0.15 (base model) to 0.45. The LoRA model became too cautious and refused 57% of answerable questions; the report covers this as a failure case.',
+    ],
+    tags: ['PyTorch', 'RAG', 'FAISS', 'LoRA / PEFT', 'Hugging Face', 'Streamlit'],
+    githubUrl: 'https://github.com/rehmatali609/silicon-research-copilot',
+    image: '/projects/silicon-copilot-architecture.png',
+    imageAlt: 'Silicon Research Copilot architecture: offline indexing and online question answering pipeline',
+    featured: true,
+  },
+  {
     id: 'quantum-ai',
     title: 'Quantum-AI Hybrid Model',
     tagline: 'Superposition Portfolio Optimization Tool',
     description: 'Combines QUBO quantum optimization with NLP market sentiment analysis for large-scale portfolio management — achieving 50x processing speedup and 10% higher ROI across 10,000+ assets.',
     tags: ['QUBO', 'NLP', 'Python', 'Quantum Simulation', 'Financial Engineering'],
     award: '1st Place Winner @ Hackathon',
-    githubUrl: '#',
-    liveUrl: '#',
-    featured: true
+            featured: true
   },
   {
     id: 'quicklearn',
@@ -150,9 +172,7 @@ export const PROJECTS: Project[] = [
     description: 'Full-stack application transcribing raw audio/video lectures into structured study guides, key term extractions, and automated practice quizzes with PDF/DOCX export.',
     tags: ['React', 'TypeScript', 'Node.js', 'AssemblyAI', 'NLP'],
     award: 'Best UI/UX Award @ Hackathon',
-    githubUrl: '#',
-    liveUrl: '#',
-    featured: true
+            featured: true
   },
   {
     id: 'kirayadar',
@@ -161,9 +181,7 @@ export const PROJECTS: Project[] = [
     description: 'Built under the "Money Moves" hackathon theme to enforce ledger accountability and transparent dispute mitigation between residential landlords and tenants.',
     tags: ['React', 'Node.js', 'PostgreSQL', 'FinTech', 'REST API'],
     award: '3rd Place Finish @ Money Moves',
-    githubUrl: '#',
-    liveUrl: '#',
-    featured: true
+            featured: true
   },
   {
     id: 'dsp-radar',
@@ -171,8 +189,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Adaptive Clutter Mitigation & CFAR Target Detection',
     description: 'MATLAB DSP suite implementing LFM pulse generation, Chebyshev windowed matched filtering (41 dB sidelobe suppression), MTI + LMS clutter cancellation, and CA/OS/GO-CFAR detection.',
     tags: ['MATLAB', 'Digital Signal Processing', 'LFM Waveforms', 'Adaptive Filtering', 'CFAR'],
-    githubUrl: '#',
-    featured: false
+        featured: false
   },
   {
     id: 'pca-stock',
@@ -180,8 +197,7 @@ export const PROJECTS: Project[] = [
     tagline: 'High-Precision Covariance Eigendecomposition Framework',
     description: 'Eigendecomposition framework retaining 85–90% variance across multi-asset financial series, validated to 1e-13 numerical precision with robustness testing at 10 dB SNR.',
     tags: ['MATLAB', 'Linear Algebra', 'PCA', 'Data Analysis', 'Numerical Methods'],
-    githubUrl: '#',
-    featured: false
+        featured: false
   },
   {
     id: 'colorchat',
@@ -189,9 +205,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Real-Time Concurrent Messaging Platform',
     description: 'Evolved from a multi-threaded TCP server with custom length-prefixed JSON protocol into a full-stack platform with WebSockets, ORM persistence, read receipts, and cross-machine deployment.',
     tags: ['Flask', 'Socket.IO', 'SQLAlchemy', 'PostgreSQL', 'Python', 'JavaScript'],
-    githubUrl: '#',
-    liveUrl: '#',
-    featured: true
+            featured: true
   },
   {
     id: 'giksphere',
@@ -199,9 +213,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Normalized Campus Social & Moderation Platform',
     description: 'Full-stack campus network featuring authenticated user profiles, categorized discussion boards, direct messaging, and an admin moderation panel built on a 3NF DBMS schema.',
     tags: ['Flask', 'PostgreSQL', 'HTML/CSS', 'JavaScript', 'DBMS'],
-    githubUrl: '#',
-    liveUrl: '#',
-    featured: false
+            featured: false
   }
 ];
 
